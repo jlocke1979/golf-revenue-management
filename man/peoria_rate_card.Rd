@@ -2,7 +2,7 @@
 % Please edit documentation in R/fences.R
 \name{peoria_rate_card}
 \alias{peoria_rate_card}
-\title{Posted prices from the Peoria rate sheet}
+\title{Posted prices from the Peoria rate sheet (Peoria)}
 \usage{
 peoria_rate_card()
 }

@@ -1,0 +1,355 @@
+---
+title: "4.1 Inventory Valuation and Business Opportunities"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{4.1 Inventory Valuation and Business Opportunities}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+library(golfops)
+dollars <- function(x) paste0("$", formatC(abs(x), format = "f", digits = 2, big.mark = ","))
+signed_dollars <- function(x) paste0(if (x < 0) "-" else "", dollars(x))
+count <- function(x) format(round(x, 1), nsmall = 1, big.mark = ",", scientific = FALSE)
+whole <- function(x) format(round(x), big.mark = ",", scientific = FALSE)
+```
+
+## Valuing Golf Inventory
+
+A course can look back at a season and see rounds that the daylight estimate allowed and that nobody played. Pricing that gap is a scenario, not a measurement of golfers who were turned away. Three judgments have to be made before the arithmetic means anything:
+
+1. What percentage of the historically unused inventory do we believe we can sell?
+2. What discount relative to historical green-fee yield might we offer?
+3. How much ancillary revenue might each additional golfer generate?
+
+Those three answers are supplied by the operator. Dobson Ranch 2025 can show how many daylight rounds went unused, what green-fee yield those days actually produced, and what ancillary spending the golfers who already played produced. It cannot show that a future golfer will accept a discount, or what that golfer will spend in the grill or on a cart.
+
+The unused-round count is the city's daylight estimate minus rounds played, floored at zero on each day. It is not a tee sheet, and it is not confirmed bookable inventory. The calculation excludes incremental operating cost. It also assumes the extra rounds are new rounds, rather than golfers who would have paid the full fee anyway.
+
+## Understanding the Revenue Opportunity
+
+The first question is what 2025 already recorded. The call below adds no promotion. It reads the year and prices none of the unused rounds.
+
+```{r year}
+library(golfops)
+y2025 <- dobson_operating_daily()
+y2025 <- y2025[y2025$calendar_year == 2025, ]
+year <- value_inventory(y2025)
+```
+
+```{r year-check, include = FALSE}
+stopifnot(
+  year$recorded$rounds_played == 96443,
+  year$recorded$n_played_days == 354,
+  year$recorded$n_zero_round_days == 11,
+  year$capacity$unused_daylight_rounds_on_played_days == 24169,
+  year$capacity$unused_daylight_rounds_on_zero_round_days == 3480,
+  abs(year$recorded$facility_revenue_per_played_round - 101.99) < 0.01
+)
+with_zeros <- value_inventory(y2025, include_zero_round_days = TRUE)
+stopifnot(with_zeros$capacity$unused_daylight_rounds_in_capture_base == 27649)
+```
+
+```{r history-table, echo = FALSE}
+knitr::kable(
+  data.frame(
+    observation = c(
+      "Days in the year",
+      "Days with at least one round",
+      "Rounds played",
+      "Green fees collected",
+      "Ancillary revenue collected",
+      "Total facility revenue",
+      "Green fee per round played",
+      "Ancillary revenue per round played",
+      "Facility revenue per round played"
+    ),
+    amount = c(
+      whole(year$recorded$n_days),
+      whole(year$recorded$n_played_days),
+      whole(year$recorded$rounds_played),
+      dollars(year$recorded$green_fee_revenue),
+      dollars(year$recorded$ancillary_revenue_on_played_days),
+      dollars(year$recorded$total_revenue_on_played_days),
+      dollars(year$recorded$green_fee_per_played_round),
+      dollars(year$recorded$ancillary_per_played_round),
+      dollars(year$recorded$facility_revenue_per_played_round)
+    )
+  ),
+  col.names = c("What 2025 recorded on days with play", "Amount"),
+  align = c("l", "r")
+)
+```
+
+Golfers played 96,443 rounds on 354 days. A played round brought in about $102 of facility revenue. About $39 of that was the green fee and about $63 was everything else: carts, food, range, merchandise, and club rental. The $63 figure is the average spent by golfers who already played. It is not an assumption about the next golfer.
+
+```{r unused-table, echo = FALSE}
+knitr::kable(
+  data.frame(
+    observation = c(
+      "Unused daylight rounds on days with play",
+      "Days that exceeded the daylight estimate",
+      "Rounds above that estimate",
+      "Days with no recorded rounds",
+      "Daylight rounds on those days",
+      "Ancillary revenue on those days",
+      "Green fees on those days"
+    ),
+    amount = c(
+      whole(year$capacity$unused_daylight_rounds_on_played_days),
+      whole(year$capacity$n_above_capacity_days),
+      whole(year$capacity$rounds_above_daylight),
+      whole(year$recorded$n_zero_round_days),
+      whole(year$capacity$unused_daylight_rounds_on_zero_round_days),
+      dollars(year$recorded$ancillary_revenue_on_zero_round_days),
+      dollars(year$recorded$green_fee_revenue - year$recorded$green_fee_per_played_round * year$recorded$rounds_played)
+    )
+  ),
+  col.names = c("Daylight inventory left beside the recorded year", "Amount"),
+  align = c("l", "r")
+)
+```
+
+On days that had play, the daylight estimate left 24,169 rounds unused. Twenty days ran past that estimate, by 840 rounds in total. Those 840 rounds are not subtracted from the 24,169.
+
+Eleven other days, October 6 through 16, have no recorded rounds. They carry 3,480 daylight rounds and `r dollars(year$recorded$ancillary_revenue_on_zero_round_days)` of ancillary revenue, with no green fees. This page leaves them out of the inventory being priced. The file does not say the course was closed, and it does not say those times were for sale. Adding them would price 27,649 daylight rounds instead of 24,169.
+
+The scenarios below use only the 24,169 rounds on days with play.
+
+## Designing a Promotional Scenario
+
+A promotion is three answers to the questions at the top of the page. The same 24,169 unused rounds are used each time. Only the answers change.
+
+The first trial tries to sell 10 percent of the unused rounds at half the 2025 green-fee yield, and assumes the additional golfer buys nothing else. The second tries to sell 25 percent, at 25 percent off the 2025 green fee, and assumes $30 of ancillary spending. The third tries to sell 10 percent at the recorded green-fee yield. Its ancillary amount is the recorded $63 average, typed in on purpose. The function does not apply that average unless it is typed in. Left alone, the ancillary assumption is $0.
+
+```{r promotions}
+half_price <- value_inventory(
+  y2025,
+  capture_rate = 0.10,
+  green_fee_discount = 0.50
+)
+modest <- value_inventory(
+  y2025,
+  capture_rate = 0.25,
+  green_fee_discount = 0.25,
+  ancillary_per_incremental_round = 30
+)
+recorded_bundle <- value_inventory(
+  y2025,
+  capture_rate = 0.10,
+  ancillary_per_incremental_round = year$recorded$ancillary_per_played_round
+)
+```
+
+```{r assumption-table, echo = FALSE}
+knitr::kable(
+  data.frame(
+    scenario = c(
+      "Half-price trial",
+      "Broader, milder discount",
+      "Repeat the 2025 averages"
+    ),
+    share = c("10%", "25%", "10%"),
+    discount = c("50% off", "25% off", "No discount"),
+    ancillary = c(
+      "$0.00",
+      "$30.00",
+      dollars(year$recorded$ancillary_per_played_round)
+    )
+  ),
+  col.names = c(
+    "Scenario",
+    "Share of unused rounds we try to sell",
+    "Discount off the 2025 green fee",
+    "Ancillary spending per added golfer"
+  ),
+  align = c("l", "l", "l", "r")
+)
+```
+
+```{r outcome-table, echo = FALSE}
+outcome_row <- function(label, valued) {
+  data.frame(
+    scenario = label,
+    rounds = count(valued$valuation$incremental_rounds),
+    green_fee = dollars(valued$assumptions$green_fee_yield_reference),
+    ancillary = dollars(valued$valuation$incremental_ancillary_revenue),
+    facility = dollars(valued$valuation$potential_facility_revenue_lift)
+  )
+}
+knitr::kable(
+  rbind(
+    outcome_row("Half-price trial", half_price),
+    outcome_row("Broader, milder discount", modest),
+    outcome_row("Repeat the 2025 averages", recorded_bundle)
+  ),
+  col.names = c(
+    "Scenario",
+    "Additional rounds",
+    "Green fee used",
+    "Additional ancillary revenue",
+    "Additional facility revenue"
+  ),
+  align = c("l", "r", "r", "r", "r")
+)
+```
+
+Selling 10 percent of the gap at half price, with no extra ancillary spending, comes to `r dollars(half_price$valuation$potential_facility_revenue_lift)`. Selling that same 10 percent at the recorded green fee and the recorded ancillary average comes to `r dollars(recorded_bundle$valuation$potential_facility_revenue_lift)`. The larger number assumes the additional golfer pays what 2025 golfers paid and buys what they bought. The distance between the two results is the assumption, not a measured response to a price.
+
+## Business Case: Evaluating a Summer Tuesday Special
+
+Summer Tuesdays are the pocket an operator would actually consider papering. Before writing the offer, look at what those Tuesdays already did in 2025.
+
+```{r tuesday-history}
+summer_tuesday <- y2025[y2025$season == "Summer" & y2025$weekday == "Tuesday", ]
+tuesday <- value_inventory(summer_tuesday)
+```
+
+```{r tuesday-check, include = FALSE}
+stopifnot(nrow(summer_tuesday) > 0)
+```
+
+```{r tuesday-history-table, echo = FALSE}
+knitr::kable(
+  data.frame(
+    observation = c(
+      "Summer Tuesdays with play",
+      "Rounds played",
+      "Green fee per round",
+      "Ancillary revenue per round",
+      "Facility revenue per round",
+      "Unused daylight rounds"
+    ),
+    amount = c(
+      whole(tuesday$recorded$n_played_days),
+      whole(tuesday$recorded$rounds_played),
+      dollars(tuesday$recorded$green_fee_per_played_round),
+      dollars(tuesday$recorded$ancillary_per_played_round),
+      dollars(tuesday$recorded$facility_revenue_per_played_round),
+      whole(tuesday$capacity$unused_daylight_rounds_on_played_days)
+    )
+  ),
+  col.names = c("What summer Tuesdays already did", "Amount"),
+  align = c("l", "r")
+)
+```
+
+Thirteen summer Tuesdays produced `r whole(tuesday$recorded$rounds_played)` rounds. The green fee was `r dollars(tuesday$recorded$green_fee_per_played_round)` per round, against about $39 for the full year. Ancillary spending was `r dollars(tuesday$recorded$ancillary_per_played_round)` per round, against about $63 for the year. The daylight estimate still left `r whole(tuesday$capacity$unused_daylight_rounds_on_played_days)` rounds unused.
+
+Suppose the proposed special answers the three questions this way. We believe we can sell 25 percent of those unused Tuesday rounds. We offer half off the Tuesday green fee. We assume each additional golfer spends $30 beyond the green fee, rather than the `r dollars(tuesday$recorded$ancillary_per_played_round)` those Tuesdays averaged.
+
+```{r tuesday-special}
+tuesday_special <- value_inventory(
+  summer_tuesday,
+  capture_rate = 0.25,
+  green_fee_discount = 0.50,
+  ancillary_per_incremental_round = 30
+)
+```
+
+```{r tuesday-result, echo = FALSE}
+knitr::kable(
+  data.frame(
+    decision = c(
+      "Share of unused Tuesday rounds we try to sell",
+      "Discount off the Tuesday green fee",
+      "Ancillary spending per added golfer"
+    ),
+    choice = c("25%", "50% off", "$30.00")
+  ),
+  col.names = c("Decision for the special", "Our answer"),
+  align = c("l", "r")
+)
+knitr::kable(
+  data.frame(
+    result = c(
+      "Additional rounds",
+      "Green fee charged",
+      "Additional ancillary revenue",
+      "Additional facility revenue"
+    ),
+    amount = c(
+      count(tuesday_special$valuation$incremental_rounds),
+      dollars(tuesday_special$assumptions$green_fee_yield_reference),
+      dollars(tuesday_special$valuation$incremental_ancillary_revenue),
+      dollars(tuesday_special$valuation$potential_facility_revenue_lift)
+    )
+  ),
+  col.names = c("What the special prices out to", "Amount"),
+  align = c("l", "r")
+)
+```
+
+The special is `r count(tuesday_special$valuation$incremental_rounds)` additional rounds at a green fee of `r dollars(tuesday_special$assumptions$green_fee_yield_reference)`, plus $30 of ancillary spending on each of those rounds. Additional facility revenue is `r dollars(tuesday_special$valuation$potential_facility_revenue_lift)`. That is the number to put next to the offer in a rate meeting. It is the offer priced under those three judgments. It does not say the rounds will be played.
+
+## Business Case: Evaluating a Tournament
+
+An outing is a different decision. The question is not how many empty daylight rounds might be sold. The question is whether the fee offered for a day that already had public play is above or below the revenue that day already recorded.
+
+Take the March 2025 Saturday with the highest recorded green fees. An organizer offers $20,000 for the day. The table compares that offer with the green fees, the ancillary revenue, and the two combined. No operating costs have been entered. The differences are revenue comparisons only.
+
+```{r outing}
+march_saturday <- y2025[
+  y2025$month == "March" & y2025$weekday == "Saturday" & y2025$rounds_played > 0,
+  ,
+  drop = FALSE
+]
+outing_date <- march_saturday$date[which.max(march_saturday$green_fee_revenue)]
+outing <- tournament_breakeven(
+  y2025,
+  event_dates = outing_date,
+  event_revenue = 20000
+)
+```
+
+```{r outing-table, echo = FALSE}
+historical_green <- outing$totals$displaced_green_fee_revenue
+historical_ancillary <- outing$totals$observed_ancillary_revenue
+historical_facility <- historical_green + historical_ancillary
+assumed_tournament <- outing$totals$event_revenue
+knitr::kable(
+  data.frame(
+    item = c(
+      "Date",
+      "Rounds already played",
+      "Historical green-fee revenue",
+      "Historical ancillary revenue",
+      "Historical total facility revenue",
+      "Assumed tournament revenue",
+      "Revenue difference versus historical green fees",
+      "Revenue difference versus historical total facility revenue"
+    ),
+    amount = c(
+      format(outing_date, "%B %d, %Y"),
+      whole(outing$totals$displaced_rounds),
+      dollars(historical_green),
+      dollars(historical_ancillary),
+      dollars(historical_facility),
+      dollars(assumed_tournament),
+      signed_dollars(assumed_tournament - historical_green),
+      signed_dollars(assumed_tournament - historical_facility)
+    )
+  ),
+  col.names = c("Saturday outing", "Amount"),
+  align = c("l", "r")
+)
+```
+
+On `r format(outing_date, "%B %d, %Y")` the course recorded `r dollars(outing$totals$displaced_green_fee_revenue)` in green fees from `r whole(outing$totals$displaced_rounds)` rounds and `r dollars(outing$totals$observed_ancillary_revenue)` in ancillary revenue. Together that is `r dollars(outing$totals$displaced_green_fee_revenue + outing$totals$observed_ancillary_revenue)` of facility revenue. The $20,000 offer is below both benchmarks. It is `r signed_dollars(outing$totals$event_revenue - outing$totals$displaced_green_fee_revenue)` relative to historical green fees and `r signed_dollars(outing$totals$event_revenue - outing$totals$displaced_green_fee_revenue - outing$totals$observed_ancillary_revenue)` relative to historical facility revenue. A negative difference means the assumed fee is short of that recorded amount.
+
+Two assumptions sit under those differences. The comparison treats the entire recorded Saturday as displaced regular play. It does not measure how many of the `r whole(outing$totals$displaced_rounds)` rounds would actually have been lost. It also assumes the outing brings no ancillary revenue of its own. The $20,000 is the only tournament revenue in the table. Historical ancillary revenue stays in the benchmark. The comparison does not add banquet, cart, or food revenue from the outing, and it does not subtract that historical ancillary amount as a cost.
+
+These differences compare one revenue figure with another. They do not establish whether the outing would be profitable, because no costs have been entered.
+
+## From Scenarios to a Measurable Promotion
+
+The capture rate in the Summer Tuesday special is one of the three judgments typed into the scenario. It is not a prediction of how many additional golfers a discount would bring.
+
+An operator can turn that scenario into a small test. Name the golfer the offer is for, such as a resident, a senior, or a league, and fence the rate so the discount does not spread to Saturday morning. Give the offer its own code and count those bookings apart from regular tee times. Before the first Tuesday, write down the baseline: the summer Tuesdays already recorded here, or a forecast of ordinary recorded rounds for the dates of the test. After the promotion, compare rounds played and facility revenue with that baseline. Separate golfers who redeemed the offer from rounds that would have been played at the regular fee. Then look for what the scenario cannot see: regular golfers moving over from another day, a change in ancillary spending, and the extra labor and cart cost of the rounds that did show up.
+
+That test needs fields this extract does not have: a promotion identifier, the rate code, the price actually charged, the date the round was booked, and an anonymized label for the customer segment. Promotion evaluation, the design of that test, and estimates of how different golfers respond to price are future work for golfops. They are not part of this version.

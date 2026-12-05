@@ -2,7 +2,7 @@
 % Please edit documentation in R/applications.R
 \name{dobson_rounds_demand}
 \alias{dobson_rounds_demand}
-\title{Dobson Ranch daily rounds as a demand series}
+\title{Dobson Ranch daily rounds as a demand series (Dobson)}
 \usage{
 dobson_rounds_demand(rounds = NULL)
 }
@@ -18,4 +18,8 @@ Uses \code{\link[=dobson_operating_daily]{dobson_operating_daily()}}. Zero-round
 of the fit. The extract does not label them closed, and this series does
 not mark them closed. \code{capacity} is the city's daylight estimate. Days above
 that estimate remain observed play.
+}
+\details{
+Applicability: Dobson Ranch. The outcome column is recorded rounds. The
+name says demand. The series does not add rounds that were not played.
 }

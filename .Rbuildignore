@@ -13,6 +13,7 @@
 ^tests/testthat/Rplots\.pdf$
 ^outputs$
 ^dev$
+^R/ellmer_package_test\\.R$
 ^vignettes/.*\.html$
 ^vignettes/.*_files$
 ^vignettes/.*_cache$
@@ -20,4 +21,5 @@
 ^submission$
 ^_pkgdown\.yml$
 ^docs$
+^golfops_diagnostics\.txt$
 ^\.github$

@@ -72,6 +72,8 @@ test_that("participation and revenue plots return ggplot objects", {
   expect_s3_class(plot_annual_revenue(daily), "ggplot")
   expect_s3_class(plot_annual_golfers(daily), "ggplot")
   expect_s3_class(plot_annual_carts(daily), "ggplot")
+  expect_s3_class(plot_monthly_golfers(daily), "ggplot")
+  expect_s3_class(plot_monthly_carts(daily), "ggplot")
   expect_true(nrow(revenue_per_golfer(daily)) > 0)
   expect_s3_class(plot_revenue_mix(daily), "ggplot")
   expect_s3_class(plot_revenue_mix(daily, scale = "share"), "ggplot")

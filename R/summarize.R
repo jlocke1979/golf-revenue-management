@@ -6,6 +6,17 @@
 #' round keeps those rows, because the city's rounds-possible value stays
 #' positive when nobody played.
 #'
+#' Applicability: a `golfops_rounds` table. On Dobson Ranch, `rounds_possible`
+#' is the city's daylight estimate, not a tee sheet.
+#' `open_daylight_rounds` is each day's `rounds_possible` minus rounds played,
+#' floored at zero, then summed. A zero-round day therefore counts as unused
+#' daylight. `rounds_above_daylight` is the opposite gap and is not subtracted
+#' from `open_daylight_rounds`. `n_zero_round_rows` and
+#' `n_above_capacity_rows` count those days. `utilization` is rounds played
+#' divided by `rounds_possible`, so zero-round days pull it down.
+#' [value_inventory()] reports the played-day gap and the zero-round gap
+#' separately.
+#'
 #' @param data A `golfops_rounds` table.
 #' @param by Grouping. `year_month` is a time series. `week` is the Monday of
 #'   each week and is meant for charts that are hard to read one day at a
@@ -17,7 +28,12 @@
 #' @param duplicates What to do when a date appears more than once.
 #'   `abort` stops. `drop_extra` keeps one copy when the copies are identical
 #'   aside from `row_id`. `keep` retains every row and will double count.
-#' @return A tibble of class `golfops_summary`.
+#' @return A tibble of class `golfops_summary`. Capacity and yield columns are
+#'   `rounds_possible`, `open_daylight_rounds`, `rounds_above_daylight`,
+#'   `utilization`, `green_fee_per_played_round`,
+#'   `total_revenue_per_played_round`, `green_fee_per_daylight_round`, and
+#'   `total_revenue_per_daylight_round`. There is no ancillary-per-played-round
+#'   column. Ancillary on zero-round days stays inside `ancillary_revenue`.
 #' @export
 #' @examples
 #' rounds <- prepare_dobson_rounds()

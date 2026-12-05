@@ -18,5 +18,9 @@ A ggplot object.
 \description{
 \code{interval = "week"} sums the holdout to weeks beginning Monday. Weekly
 totals are easier to read than a daily line. They still include zero-round
-days in the actual total.
+days in the actual total. The chart is a forecast of the observed outcome.
+It is not a chart of latent demand.
+}
+\details{
+Applicability: a result from \code{\link[=compare_demand_forecasts]{compare_demand_forecasts()}}.
 }

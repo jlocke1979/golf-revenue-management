@@ -1,8 +1,8 @@
 ---
-title: "1. Capacity and utilization"
+title: "1.1 Course Capacity and Utilization"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{1. Capacity and utilization}
+  %\VignetteIndexEntry{1.1 Course Capacity and Utilization}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -40,7 +40,7 @@ Utilization can be counted in golfers or in golf slots. A golf slot is one tee t
 
 A round here is one golfer. Gray is the city's daylight estimate of how many golfers could play between sunrise and sunset. Green is golfers who played. Purple is those golfers divided by the estimate. The utilization axis runs from 0 to 120 percent, and a cross marks a day above 120 percent. A day with no play is left off that line.
 
-The operating sample has five Octobers, 2021 through 2025. Each has 11 consecutive zero-round days, `r length(october_zero)` days in all, from October 11–21 in 2021 to October 6–16 in 2025, starting one day earlier each year. The city file does not say the course was closed. Those days stay out of the utilization line, and `rounds_possible` is not reduced. `r other_zero_note` The daily calendar for these years is in Heatmap: Month and Days.
+The operating sample has five Octobers, 2021 through 2025. Each has 11 consecutive zero-round days, `r length(october_zero)` days in all, from October 11–21 in 2021 to October 6–16 in 2025, starting one day earlier each year. The city file does not say the course was closed. Those days stay out of the utilization line, and `rounds_possible` is not reduced. `r other_zero_note` The month-and-weekday chart for these years is in [1.2 Month and Weekday Utilization](operational-opportunities.html).
 
 ## Golfers
 

@@ -1,4 +1,4 @@
-#' Review the largest Dobson participation and range-revenue days
+#' Review the largest Dobson participation and range-revenue days (Dobson)
 #'
 #' The review measures two patterns in the operating sample. It does not assign
 #' a cause. A busy day is not labeled a tournament, a holiday, or a broadcast

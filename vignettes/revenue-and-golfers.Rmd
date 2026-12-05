@@ -1,8 +1,8 @@
 ---
-title: "4. Revenue and golfers"
+title: "3.1 Understanding Golf Course Revenue"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{4. Revenue and golfers}
+  %\VignetteIndexEntry{3.1 Understanding Golf Course Revenue}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -21,19 +21,7 @@ library(golfops)
 sample <- dobson_operating_daily()
 ```
 
-## Golfers
-
-A round in the city file is one golfer who played the course. Someone who only used the range is not in that count. Range sales are recorded in dollars. The file has no count of range customers.
-
-```{r annual-golfers, fig.width = 7.2, fig.height = 4.2, fig.alt = "Line chart of golfers by year, 2021 through 2026. 2021 and 2026 are marked as half years."}
-plot_annual_golfers(sample)
-```
-
-Cart rentals are a count of carts, not a count of golfers. The 2025 drop is fewer recorded rentals, not fewer rounds.
-
-```{r annual-carts, fig.width = 7.2, fig.height = 4.2, fig.alt = "Line chart of cart rentals by year, 2021 through 2026. 2021 and 2026 are marked as half years."}
-plot_annual_carts(sample)
-```
+Golfers and cart rentals are in [2.1 Understanding Golfer Activity](golfers.html).
 
 ## Annual revenue
 
@@ -83,4 +71,4 @@ The city file records daily total revenue, green fees, food and beverage, mercha
 
 Mesa's annual comprehensive financial report does not publish that split for Dobson Ranch either. The course's restaurant and shop are run by a concessionaire. The daily open-data file is the source for these categories.
 
-How those daily amounts move with the number of golfers is in Correlations and relationships. Which weekdays and months fill the daylight estimate, on days with play, is in Capacity and utilization.
+How those daily amounts move with the number of golfers is in [3.3 Revenue and Participation Relationships](correlations-and-relationships.html). Which weekdays and months fill the daylight estimate, on days with play, is in [1.1 Course Capacity and Utilization](dobson-ranch.html).

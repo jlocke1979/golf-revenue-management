@@ -335,7 +335,7 @@ course_events <- function(course_id, date, event_name, source = "unknown") {
   out
 }
 
-#' Dobson operating rows in the course-period shape
+#' Dobson operating rows in the course-period shape (Dobson)
 #'
 #' Currency is USD because the city extract is in dollars. Tax treatment,
 #' refund treatment, 9-hole versus 18-hole counts, and membership versus
@@ -364,7 +364,7 @@ dobson_course_period <- function(rounds = NULL) {
   )
 }
 
-#' Dobson revenue categories in the course-revenue shape
+#' Dobson revenue categories in the course-revenue shape (Dobson)
 #'
 #' The city publishes cart, club, food and beverage, merchandise, range, and
 #' green fees as separate columns, and complete rows sum to total revenue.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/standard.R
 \name{dobson_course_period}
 \alias{dobson_course_period}
-\title{Dobson operating rows in the course-period shape}
+\title{Dobson operating rows in the course-period shape (Dobson)}
 \usage{
 dobson_course_period(rounds = NULL)
 }

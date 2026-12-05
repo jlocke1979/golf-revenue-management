@@ -377,10 +377,10 @@ plot_revenue <- function(summary, metric = c("per_played_round", "per_daylight_r
     period = rep(summary$period, 2),
     series = factor(
       rep(
-        c("Green-fee revenue", "Total facility revenue"),
+        c("Green fee per round", "Facility revenue per round"),
         each = nrow(summary)
       ),
-      levels = c("Green-fee revenue", "Total facility revenue")
+      levels = c("Green fee per round", "Facility revenue per round")
     ),
     value = c(green, total)
   )
@@ -395,8 +395,8 @@ plot_revenue <- function(summary, metric = c("per_played_round", "per_daylight_r
   p +
     scale_y_continuous(labels = label_dollar()) +
     scale_color_manual(values = c(
-      "Green-fee revenue" = "#0072B2",
-      "Total facility revenue" = "#E69F00"
+      "Green fee per round" = "#0072B2",
+      "Facility revenue per round" = "#E69F00"
     )) +
     labs(
       title = title,
@@ -691,6 +691,97 @@ plot_annual_carts <- function(data) {
     )
 }
 
+#' Golfers by month
+#'
+#' One point per calendar month, joined by a line. The value is the sum of
+#' daily rounds. In the city extract a round is one golfer who played the
+#' course. A range-only visit is not included. A month in which every round
+#' count is missing is omitted.
+#'
+#' @param data Daily rows from [dobson_operating_daily()].
+#' @return A ggplot object.
+#' @export
+plot_monthly_golfers <- function(data) {
+  .plot_monthly_total(
+    data,
+    column = "rounds_played",
+    title = "Golfers by month",
+    y = "Golfers",
+    color_name = "Golfers",
+    caption = "Each point is the sum of daily rounds in that month. A round is one golfer who played the course. Range-only visits are not in this count."
+  )
+}
+
+#' Cart rentals by month
+#'
+#' One point per calendar month, joined by a line. The value is the sum of
+#' daily cart rentals. A month in which every cart count is missing is
+#' omitted rather than drawn as zero.
+#'
+#' @param data Daily rows from [dobson_operating_daily()].
+#' @return A ggplot object.
+#' @export
+plot_monthly_carts <- function(data) {
+  .plot_monthly_total(
+    data,
+    column = "cart_rentals",
+    title = "Cart rentals by month",
+    y = "Cart rentals",
+    color_name = "Cart",
+    caption = "Each point is the sum of daily cart rentals in that month. A month with no recorded cart count is omitted. A blank is not drawn as zero."
+  )
+}
+
+.plot_monthly_total <- function(data, column, title, y, color_name, caption) {
+  data <- .require_rounds(data)
+  if (any(data$grain == "month", na.rm = TRUE)) {
+    abort("Monthly charts use daily rows.", class = "golfops_input_error")
+  }
+  if (any(duplicated(data$date))) {
+    abort(
+      "Drop duplicate dates before totaling a month.",
+      class = "golfops_duplicate_error"
+    )
+  }
+  if (!column %in% names(data)) {
+    abort(
+      paste0("Monthly charts need a ", column, " column."),
+      class = "golfops_input_error"
+    )
+  }
+  data$month_start <- as.Date(format(data$date, "%Y-%m-01"))
+  months <- sort(unique(data$month_start))
+  rows <- lapply(months, function(start) {
+    block <- data[data$month_start == start, , drop = FALSE]
+    data.frame(
+      month = start,
+      value = sum_defined(block[[column]]),
+      stringsAsFactors = FALSE
+    )
+  })
+  monthly <- do.call(rbind, rows)
+  monthly <- monthly[!is.na(monthly$value), , drop = FALSE]
+  if (nrow(monthly) == 0) {
+    abort(
+      paste0("No recorded ", column, " values to plot by month."),
+      class = "golfops_input_error"
+    )
+  }
+  color <- unname(.revenue_colors()[[color_name]])
+  ggplot2::ggplot(monthly, ggplot2::aes(x = .data$month, y = .data$value)) +
+    ggplot2::geom_line(color = color, linewidth = 0.5) +
+    ggplot2::geom_point(color = color, size = 1.6) +
+    ggplot2::scale_x_date(date_breaks = "6 months", date_labels = "%b %Y") +
+    ggplot2::scale_y_continuous(labels = label_comma()) +
+    ggplot2::labs(title = title, x = NULL, y = y, caption = caption) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(
+      plot.caption = ggplot2::element_text(size = 8, color = "grey30"),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      axis.text.x = ggplot2::element_text(angle = 40, hjust = 1)
+    )
+}
+
 #' Annual revenue by type
 #'
 #' One bar per calendar year. Each panel is one revenue amount from the city
@@ -941,6 +1032,9 @@ revenue_per_golfer <- function(data) {
 #' It is not a count of tee times. A year that does not run from January 1
 #' through December 31 is marked with an asterisk.
 #'
+#' Applicability: Dobson-shaped daily `golfops_rounds` rows. The name says
+#' available round. The denominator is `rounds_possible`.
+#'
 #' @param data Daily rows from [dobson_operating_daily()].
 #' @return A data frame with one row per revenue type and year.
 #' @export
@@ -1001,6 +1095,9 @@ revenue_per_available_round <- function(data) {
 #' One line for total revenue and one line for green fees. Each point is
 #' that year's revenue divided by the daylight estimate of rounds. See
 #' [revenue_per_available_round()].
+#'
+#' Applicability: the same daylight denominator. This is not tee-sheet
+#' RevPATR. Dobson Ranch has no tee sheet in this package.
 #'
 #' @param data Daily rows from [dobson_operating_daily()].
 #' @return A ggplot object.

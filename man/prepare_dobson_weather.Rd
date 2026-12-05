@@ -2,7 +2,7 @@
 % Please edit documentation in R/weather.R
 \name{prepare_dobson_weather}
 \alias{prepare_dobson_weather}
-\title{Historical weather for the Dobson Ranch operating window}
+\title{Historical weather for the Dobson Ranch operating window (Dobson)}
 \usage{
 prepare_dobson_weather(path = NULL)
 }

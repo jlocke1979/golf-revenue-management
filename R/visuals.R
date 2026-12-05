@@ -266,8 +266,8 @@ plot_calendar_day <- function(
 #' green, on a January–December axis and a shared scale. The middle column is
 #' utilization in ColorBrewer Dark2 purple, from 0 to 120 percent. A cross
 #' marks a day above 120 percent. The right column is that year's utilization
-#' heatmap. Its fill is ColorBrewer PRGn: green below the median played day,
-#' purple above it, and red above 100 percent. A missing date is black, and a
+#' heatmap. Its fill is ColorBrewer PRGn: green below the median played day
+#' and purple above it, including days above 100 percent. A missing date is black, and a
 #' zero-round day of unknown status is medium-dark gray. A cross marks a
 #' heatmap day above 120 percent. A zero-round day of
 #' unknown status and a missing date leave a gap in demand and in the
@@ -687,11 +687,16 @@ print.golfops_capacity_demand_plot <- function(x, ...) {
 
 #' Calendar heatmap of utilization against resolved capacity
 #'
+#' Applicability: Dobson operating days. This draws one cell per day. It does
+#' not draw the month-by-weekday summary in the operational-opportunities
+#' vignette. That summary is a separate chart of pooled cells.
+#'
 #' Each panel is a year. Fill is ColorBrewer's colorblind-safe PRGn palette,
-#' reversed so green is below the median played day and purple is above it.
-#' The light color is that median. Red is above 100 percent. Missing dates,
-#' confirmed closures, and zero-round days of unknown status are drawn off
-#' that scale. A cross marks a day above 120 percent.
+#' reversed so green is below the median played day and purple is above it,
+#' including days above 100 percent. The light color is that median. Each hue
+#' is spaced in equal steps of utilization. Missing dates, confirmed closures,
+#' and zero-round days of unknown status are drawn off that scale. A cross
+#' marks a day above 120 percent.
 #'
 #' @param data Daily rows from [dobson_operating_daily()].
 #' @param calendar Optional [operating_calendar()].
@@ -818,16 +823,37 @@ plot_utilization_heatmap <- function(
         1,
         3
       )
-      year_heads <- stats::aggregate(cal_y ~ year_title, data = cal, FUN = min)
+      year_heads <- stats::aggregate(
+        cal["cal_y"],
+        by = list(year_title = cal$year_title),
+        FUN = min
+      )
       year_heads$panel_title <- as.character(year_heads$year_title)
+      day_names <- c("M", "Tu", "W", "Th", "F", "Sa", "Su")
+      day_heads <- do.call(rbind, lapply(seq_len(nrow(year_heads)), function(i) {
+        data.frame(
+          year_title = year_heads$year_title[i],
+          x = seq_along(day_names),
+          y = year_heads$cal_y[i] - 2.7,
+          label = day_names,
+          stringsAsFactors = FALSE
+        )
+      }))
+      day_heads$year_title <- factor(day_heads$year_title, levels = levels(cal$year_title))
       list(
         ggplot2::geom_text(
           data = year_heads,
-          ggplot2::aes(x = 4, y = .data$cal_y - 1.35, label = .data$panel_title),
+          ggplot2::aes(x = 4, y = .data$cal_y - 4.9, label = .data$panel_title),
           inherit.aes = FALSE,
           size = 15 * 25.4 / 72,
-          color = "grey10",
-          fontface = "bold"
+          color = "grey10"
+        ),
+        ggplot2::geom_text(
+          data = day_heads,
+          ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
+          inherit.aes = FALSE,
+          size = 3.4,
+          color = "grey10"
         ),
         ggplot2::geom_text(
           data = month_marks,
@@ -839,13 +865,13 @@ plot_utilization_heatmap <- function(
         ),
         ggplot2::scale_x_continuous(
           breaks = 1:7,
-          labels = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+          labels = c("M", "Tu", "W", "Th", "F", "Sa", "Su"),
           expand = c(0, 0)
         ),
-        ggplot2::scale_y_reverse(expand = ggplot2::expansion(add = c(2.4, 0.6))),
+        ggplot2::scale_y_reverse(expand = ggplot2::expansion(add = c(5.6, 0.6))),
         ggplot2::coord_cartesian(xlim = c(0.15, 7.55), clip = "off"),
         ggplot2::facet_grid(
-          ggplot2::vars(year_title),
+          rows = ggplot2::vars(.data$year_title),
           scales = "free_y",
           space = "free_y",
           axes = "all",
@@ -863,7 +889,7 @@ plot_utilization_heatmap <- function(
       x = if (layout == "weekday") NULL else "Day of month",
       y = NULL,
       caption = sprintf(
-        "Green is below the median played day and purple is above it. The light color is that median, %s. Red is above 100 percent. Crosses are days above 120 percent. Black is a missing date, and medium-dark gray is a zero-round day whose status is unknown. %s With no operating calendar, capacity is the city's daylight estimate.",
+        "Green is below the median played day and purple is above it, including days above 100 percent. The light color is that median, %s. Each hue is spaced in equal steps. Crosses are days above 120 percent. Black is a missing date, and medium-dark gray is a zero-round day whose status is unknown. %s With no operating calendar, capacity is the city's daylight estimate.",
         label_percent(accuracy = 1)(median_util),
         if (layout == "weekday") {
           "Each year shows the months present in the extract."
@@ -881,6 +907,11 @@ plot_utilization_heatmap <- function(
       plot.caption = ggplot2::element_text(size = 8, color = "grey30", hjust = 0),
       plot.margin = ggplot2::margin(6, 6, 14, if (layout == "weekday") 30 else 6),
       axis.text.y = if (layout == "weekday") {
+        ggplot2::element_blank()
+      } else {
+        ggplot2::element_text()
+      },
+      axis.text.x = if (layout == "weekday") {
         ggplot2::element_blank()
       } else {
         ggplot2::element_text()
@@ -913,32 +944,23 @@ plot_utilization_heatmap <- function(
   if (!is.finite(median_util)) {
     median_util <- 0.5
   }
-  has_over <- any(utilization > 1, na.rm = TRUE)
-  high <- if (has_over) 1.2 else 1
+  high <- if (any(utilization > 1, na.rm = TRUE)) 1.2 else 1
   split_at <- median_util
-  purple_end <- if (has_over) 1 else high
-  if (split_at <= 0 || split_at >= purple_end) {
-    split_at <- purple_end / 2
+  if (split_at <= 0 || split_at >= high) {
+    split_at <- high / 2
   }
-  # ColorBrewer PRGn, 11 classes. Native order runs from purple to green.
-  # Reversed here so the low side is green and the high side is purple.
-  prgn <- c(
-    "#40004B", "#762A83", "#9970AB", "#C2A5CF", "#E7D4E8", "#F7F7F7",
-    "#D9F0D3", "#A6DBA0", "#5AAE61", "#1B7837", "#00441B"
-  )
-  green_to_purple <- rev(prgn)
-  green <- green_to_purple[1:6]
-  purple <- green_to_purple[7:11]
+  # ColorBrewer PRGn. White is the median. Five greens are equally spaced
+  # from 0 to that median, and five purples are equally spaced from the
+  # median through the top of the scale. Days above 100 percent stay purple.
+  green <- c("#00441B", "#1B7837", "#5AAE61", "#A6DBA0", "#D9F0D3")
+  purple <- c("#E7D4E8", "#C2A5CF", "#9970AB", "#762A83", "#40004B")
+  n_side <- length(green)
   positions <- c(
-    seq(0, split_at, length.out = length(green)),
-    seq(split_at, purple_end, length.out = length(purple) + 1L)[-1]
+    seq(0, split_at, length.out = n_side + 1L),
+    seq(split_at, high, length.out = n_side + 1L)[-1]
   )
-  colors <- c(green, purple)
-  if (has_over) {
-    positions <- c(positions, purple_end + 1e-3, high)
-    colors <- c(colors, "#B2182B", "#67001F")
-  }
-  breaks <- c(0, split_at, if (has_over) 1 else NULL, high)
+  colors <- c(green, "#F7F7F7", purple)
+  breaks <- c(0, split_at, if (high > 1 && split_at < 1) 1 else NULL, high)
   scale <- ggplot2::scale_fill_gradientn(
     colors = colors,
     values = scales::rescale(positions),

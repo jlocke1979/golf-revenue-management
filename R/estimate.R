@@ -1,11 +1,18 @@
-#' Estimate Dobson rounds and green-fee revenue for specific dates
+#' Estimate Dobson rounds and green-fee revenue for specific dates (Dobson)
 #'
 #' Uses the same chronological design as [forecast_dobson_rounds()]: a
 #' weekday-and-month seasonal mean, and one linear model of observed rounds on
 #' weekday and month. Both are fit on played days before the holdout. The
 #' residual band is the 10th and 90th percentile of eligible holdout errors.
 #' It is an empirical band from that holdout, not a regression confidence
-#' interval, and it is not widened automatically for a longer horizon.
+#' interval, and it is not widened automatically for a longer horizon. The
+#' band uses the whole holdout. A date inside the holdout therefore uses
+#' errors from other holdout days, including later days. A March date in a
+#' 2025 holdout uses the rest of 2025. That band was not available in March
+#' 2025.
+#'
+#' Applicability: Dobson Ranch operating days. The outcome is recorded rounds,
+#' not latent demand.
 #'
 #' Green-fee revenue is the rounds estimate times realized green-fee yield on
 #' played training days. Yield is a ratio of sums. It is not a posted price.
@@ -114,7 +121,7 @@ estimate_observed_activity <- function(
       "Information time is %s, the day before the holdout. horizon_days is the number of days after that date.",
       information_time
     ),
-    "The residual band uses the 10th and 90th percentiles of eligible holdout errors. It is not a confidence interval and it does not grow with the horizon.",
+    "The residual band uses the 10th and 90th percentiles of eligible holdout errors across the whole holdout, including days after the date being estimated. It is not a confidence interval, it does not grow with the horizon, and it was not available on a date inside the holdout.",
     "Predictions below zero are shown as zero. Predictions are not capped at the daylight estimate and are not raised on days above it.",
     sprintf(
       "Green-fee revenue applies a training yield of $%s per played round, a ratio of sums. It is not a posted price.",

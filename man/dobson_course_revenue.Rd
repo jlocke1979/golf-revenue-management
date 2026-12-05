@@ -2,7 +2,7 @@
 % Please edit documentation in R/standard.R
 \name{dobson_course_revenue}
 \alias{dobson_course_revenue}
-\title{Dobson revenue categories in the course-revenue shape}
+\title{Dobson revenue categories in the course-revenue shape (Dobson)}
 \usage{
 dobson_course_revenue(rounds = NULL)
 }

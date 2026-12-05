@@ -2,7 +2,7 @@
 % Please edit documentation in R/fences.R
 \name{peoria_rate_fences}
 \alias{peoria_rate_fences}
-\title{Rate fences on the Peoria posted card}
+\title{Rate fences on the Peoria posted card (Peoria)}
 \usage{
 peoria_rate_fences()
 }

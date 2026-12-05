@@ -2,7 +2,7 @@
 % Please edit documentation in R/anomalies.R
 \name{review_dobson_anomalies}
 \alias{review_dobson_anomalies}
-\title{Review the largest Dobson participation and range-revenue days}
+\title{Review the largest Dobson participation and range-revenue days (Dobson)}
 \usage{
 review_dobson_anomalies(rounds = NULL, events = NULL)
 }

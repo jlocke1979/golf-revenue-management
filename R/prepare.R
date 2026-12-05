@@ -1,4 +1,4 @@
-#' Prepare the City of Mesa Dobson Ranch rounds export
+#' Prepare the City of Mesa Dobson Ranch rounds export (Dobson)
 #'
 #' Reads the 23-column city extract, parses dates and currency, and separates
 #' monthly totals from daily rows. In this extract the two grains do not

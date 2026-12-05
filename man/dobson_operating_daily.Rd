@@ -2,7 +2,7 @@
 % Please edit documentation in R/sample.R
 \name{dobson_operating_daily}
 \alias{dobson_operating_daily}
-\title{Daily Dobson Ranch rows used for operating charts and forecasts}
+\title{Daily Dobson Ranch rows used for operating charts and forecasts (Dobson)}
 \usage{
 dobson_operating_daily(rounds = NULL)
 }

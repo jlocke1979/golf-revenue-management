@@ -22,8 +22,8 @@ plot_capacity_demand(
 \item{players_per_slot}{Golfers a full slot can hold. Used only for
 \code{slots}. This is not a group size from the extract.}
 
-\item{panels}{Columns to print: \code{capacity}, \code{utilization}, and
-\code{heatmap}. The object still carries every column.}
+\item{panels}{Columns to print: \code{capacity}, \code{utilization}, and \code{heatmap}.
+The object still carries every column.}
 }
 \value{
 A \code{golfops_capacity_demand_plot}. Printing it draws one row per year.
@@ -43,8 +43,8 @@ The left column is capacity and demand, in ColorBrewer Dark2 gray and
 green, on a January–December axis and a shared scale. The middle column is
 utilization in ColorBrewer Dark2 purple, from 0 to 120 percent. A cross
 marks a day above 120 percent. The right column is that year's utilization
-heatmap. Its fill is ColorBrewer PRGn: green below the median played day,
-purple above it, and red above 100 percent. A missing date is black, and a
+heatmap. Its fill is ColorBrewer PRGn: green below the median played day
+and purple above it, including days above 100 percent. A missing date is black, and a
 zero-round day of unknown status is medium-dark gray. A cross marks a
 heatmap day above 120 percent. A zero-round day of
 unknown status and a missing date leave a gap in demand and in the

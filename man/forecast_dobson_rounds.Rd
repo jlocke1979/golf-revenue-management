@@ -2,7 +2,7 @@
 % Please edit documentation in R/applications.R
 \name{forecast_dobson_rounds}
 \alias{forecast_dobson_rounds}
-\title{Compare Dobson Ranch round forecasts on a chronological holdout}
+\title{Compare Dobson Ranch round forecasts on a chronological holdout (Dobson)}
 \usage{
 forecast_dobson_rounds(
   demand = NULL,
@@ -24,7 +24,13 @@ A \code{golfops_forecast} list.
 \description{
 The seasonal baseline is the training mean for the same weekday and month.
 The demand model is a linear regression of observed rounds on weekday and
-month. The default holdout is calendar year 2025.
+month. The default holdout is calendar year 2025. Scores on that holdout
+use the recorded 2025 rounds, so they are retrospective. They were not
+available during 2025.
+}
+\details{
+Applicability: Dobson Ranch. The scored outcome is recorded rounds, not
+latent demand.
 }
 \examples{
 forecast_dobson_rounds()

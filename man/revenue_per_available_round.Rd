@@ -20,3 +20,7 @@ version RevPATR. The denominator here is the city's daylight estimate.
 It is not a count of tee times. A year that does not run from January 1
 through December 31 is marked with an asterisk.
 }
+\details{
+Applicability: Dobson-shaped daily \code{golfops_rounds} rows. The name says
+available round. The denominator is \code{rounds_possible}.
+}

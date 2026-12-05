@@ -13,7 +13,12 @@
 #' incremental-spend multipliers.
 #'
 #' The result is an economic baseline for the supplied inputs. It is not a
-#' recommended entry fee or a market quote.
+#' recommended entry fee or a market quote. A short worked example is in the
+#' inventory-valuation vignette. This function prices a block of dates already
+#' played. [value_inventory()] prices unused daylight rounds. Neither one
+#' estimates how many rounds the other would displace.
+#'
+#' Applicability: daily `golfops_rounds` rows that contain every event date.
 #'
 #' @param operations Daily `golfops_rounds` rows that include every event date.
 #' @param event_dates Dates the tournament would occupy.

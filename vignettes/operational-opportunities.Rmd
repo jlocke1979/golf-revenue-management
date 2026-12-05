@@ -1,8 +1,8 @@
 ---
-title: "2. Heatmap: Month and Days"
+title: "1.2 Month and Weekday Utilization"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{2. Heatmap: Month and Days}
+  %\VignetteIndexEntry{1.2 Month and Weekday Utilization}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -99,13 +99,13 @@ cells$band <- cut(
 cells$ink <- ifelse(cells$shown >= 80, "white", "#1a1a1a")
 ```
 
-This chapter compares season and weekday on the open days, then records two receipt changes. It recommends no rate. It has no forecast, no price elasticity, and no revenue estimate. The weather vignette joins historical weather to these days. Its elasticity section is a separate synthetic exercise and leaves these figures unchanged.
+This chapter compares season and weekday on the open days. The first heatmap is a condensed executive summary. The second heatmap is more granular, and it is the better view for unusual pockets and spikes.
 
 Utilization is golfers divided by the city's daylight estimate. The city sets that estimate from sunrise to sunset. Golfers per day is the count of people who played. A day above one hundred percent ran past the estimate. Tee-sheet occupancy would require a tee time, and this extract has daily counts.
 
 The rates use the `r format(nrow(open), big.mark = ",")` days with at least one golfer, from `r format(min(sample$date), "%Y-%m-%d")` through `r format(max(sample$date), "%Y-%m-%d")`. A period rate is the sum of golfers divided by the sum of the daylight estimates, the same ratio as the capacity tables. Days with no recorded play are omitted. The October zero-round stretches are in that omission. The city file does not say the course was closed.
 
-## Heatmap: Month and Days
+## Capacity utilization by month and weekday
 
 ```{r utilization-heatmap, fig.height = 5.8, fig.alt = "Heatmap of daylight utilization for each month and weekday. Color steps by five percentage points. Summer weekdays are lighter. February and March are darker on most weekdays."}
 ggplot2::ggplot(cells, ggplot2::aes(x = .data$weekday, y = .data$month, fill = .data$band)) +
@@ -132,7 +132,7 @@ ggplot2::ggplot(cells, ggplot2::aes(x = .data$weekday, y = .data$month, fill = .
   ggplot2::scale_color_identity() +
   ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
   ggplot2::labs(
-    title = "Heatmap: Month and Days",
+    title = "Capacity utilization by month and weekday",
     caption = "Open days only. Each color step is five percentage points."
   ) +
   ggplot2::theme_minimal(base_size = 11) +
@@ -161,7 +161,7 @@ plot_utilization_heatmap(sample, layout = "weekday") +
   )
 ```
 
-Each panel is one year, with Monday through Sunday across the columns. This is the daily calendar that sat in the right-hand column of the capacity figure. Green is below the median played day, purple is above it, and red is above 100 percent. A zero-round day of unknown status is off that scale.
+Each panel is one year, with columns labeled M, Tu, W, Th, F, Sa, Su. This is the daily calendar that sat in the right-hand column of the capacity figure. Green is below the median played day and purple is above it, including days above 100 percent. White is that median. A zero-round day of unknown status is off that scale.
 
 ## What the comparison shows
 

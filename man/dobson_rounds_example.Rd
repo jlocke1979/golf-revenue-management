@@ -2,7 +2,7 @@
 % Please edit documentation in R/golfops-package.R
 \name{dobson_rounds_example}
 \alias{dobson_rounds_example}
-\title{Path to the bundled Dobson Ranch example extract}
+\title{Path to the bundled Dobson Ranch example extract (Dobson)}
 \usage{
 dobson_rounds_example()
 }
@@ -10,7 +10,7 @@ dobson_rounds_example()
 Absolute path to the CSV shipped in \code{inst/extdata}.
 }
 \description{
-Path to the bundled Dobson Ranch example extract
+Path to the bundled Dobson Ranch example extract (Dobson)
 }
 \examples{
 dobson_rounds_example()

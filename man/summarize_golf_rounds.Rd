@@ -29,7 +29,12 @@ together.}
 aside from \code{row_id}. \code{keep} retains every row and will double count.}
 }
 \value{
-A tibble of class \code{golfops_summary}.
+A tibble of class \code{golfops_summary}. Capacity and yield columns are
+\code{rounds_possible}, \code{open_daylight_rounds}, \code{rounds_above_daylight},
+\code{utilization}, \code{green_fee_per_played_round},
+\code{total_revenue_per_played_round}, \code{green_fee_per_daylight_round}, and
+\code{total_revenue_per_daylight_round}. There is no ancillary-per-played-round
+column. Ancillary on zero-round days stays inside \code{ancillary_revenue}.
 }
 \description{
 Period yields are ratios of sums. They are not averages of daily yields.
@@ -37,6 +42,18 @@ Green-fee and total revenue per played round exclude rows with zero played
 rounds from both the numerator and the denominator. Revenue per daylight
 round keeps those rows, because the city's rounds-possible value stays
 positive when nobody played.
+}
+\details{
+Applicability: a \code{golfops_rounds} table. On Dobson Ranch, \code{rounds_possible}
+is the city's daylight estimate, not a tee sheet.
+\code{open_daylight_rounds} is each day's \code{rounds_possible} minus rounds played,
+floored at zero, then summed. A zero-round day therefore counts as unused
+daylight. \code{rounds_above_daylight} is the opposite gap and is not subtracted
+from \code{open_daylight_rounds}. \code{n_zero_round_rows} and
+\code{n_above_capacity_rows} count those days. \code{utilization} is rounds played
+divided by \code{rounds_possible}, so zero-round days pull it down.
+\code{\link[=value_inventory]{value_inventory()}} reports the played-day gap and the zero-round gap
+separately.
 }
 \examples{
 rounds <- prepare_dobson_rounds()

@@ -1,4 +1,4 @@
-#' Daily Dobson Ranch rows used for operating charts and forecasts
+#' Daily Dobson Ranch rows used for operating charts and forecasts (Dobson)
 #'
 #' This is the shared analytical sample. It keeps daily rows from 2021-07-01
 #' through the last date in the extract, drops the identical extra copy of

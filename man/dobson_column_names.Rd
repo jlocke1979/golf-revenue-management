@@ -2,7 +2,7 @@
 % Please edit documentation in R/golfops-package.R
 \name{dobson_column_names}
 \alias{dobson_column_names}
-\title{Column names in the City of Mesa Dobson Ranch export}
+\title{Column names in the City of Mesa Dobson Ranch export (Dobson)}
 \usage{
 dobson_column_names()
 }
@@ -10,7 +10,7 @@ dobson_column_names()
 A character vector of the 23 catalog field names, in catalog order.
 }
 \description{
-Column names in the City of Mesa Dobson Ranch export
+Column names in the City of Mesa Dobson Ranch export (Dobson)
 }
 \examples{
 dobson_column_names()

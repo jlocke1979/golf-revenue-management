@@ -37,6 +37,10 @@ estimate how many additional rounds a price change would produce. Set
 not a 10 percent higher posted rack rate. Set \code{volume_change} yourself.
 }
 \details{
+Applicability: daily \code{golfops_rounds} rows, including a filtered Dobson
+operating sample. The price is realized yield, not a posted rate. For a
+value of unused daylight rounds, use \code{\link[=value_inventory]{value_inventory()}}.
+
 Ancillary revenue is total revenue minus green fees. \code{hold_constant} leaves
 that remainder at its observed dollar amount. \code{scale_with_rounds} multiplies
 it by the same ratio applied to rounds after any daylight cap.

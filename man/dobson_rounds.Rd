@@ -3,7 +3,7 @@
 \docType{data}
 \name{dobson_rounds}
 \alias{dobson_rounds}
-\title{Dobson Ranch golf rounds and realized revenue}
+\title{Dobson Ranch golf rounds and realized revenue (Dobson)}
 \format{
 A \code{golfops_rounds} data frame with 1838 rows and 38 variables:
 \describe{

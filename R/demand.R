@@ -5,6 +5,9 @@
 #' Capacity, when supplied, is stored for documentation. It is not used to
 #' invent unobserved demand.
 #'
+#' Applicability: general. You name the date and outcome columns. Nothing in
+#' this function reads the Dobson file.
+#'
 #' @param data A data frame.
 #' @param date,outcome Column names for the date and the observed outcome.
 #' @param closure Optional column name. TRUE marks a row to keep out of the fit.
@@ -179,6 +182,9 @@ forecast_seasonal_baseline <- function(train, test, by = c("weekday", "month")) 
 #' Predictions are not clipped at capacity. A prediction above capacity is
 #' still a prediction of observed play, not an estimate of unmet demand.
 #'
+#' Applicability: general, on tables from [prepare_demand()]. The prediction
+#' is of the observed outcome in that table.
+#'
 #' @param train,test Demand tables from [split_chronological()].
 #' @param formula A model formula. The outcome column must be named `outcome`.
 #' @return A list with `predicted` and `model`.
@@ -227,6 +233,11 @@ evaluate_forecast <- function(actual, predicted, slice = "all_rows") {
 #' The split is chronological. Both forecasts are fit on the training period
 #' only. Scores are reported for every test row and, when some test rows were
 #' kept out of the fit, for the test rows that were eligible for fitting.
+#' Holdout scores compare predictions with outcomes already in the table, so
+#' a holdout that includes those dates is retrospective.
+#'
+#' Applicability: any `golfops_demand` table. The outcome is the observed
+#' count stored there, not latent demand.
 #'
 #' @param data A `golfops_demand` table.
 #' @param holdout_start First test date.
@@ -326,7 +337,10 @@ apply_volume_scenario <- function(predicted, volume_change = 0) {
 #'
 #' `interval = "week"` sums the holdout to weeks beginning Monday. Weekly
 #' totals are easier to read than a daily line. They still include zero-round
-#' days in the actual total.
+#' days in the actual total. The chart is a forecast of the observed outcome.
+#' It is not a chart of latent demand.
+#'
+#' Applicability: a result from [compare_demand_forecasts()].
 #'
 #' @param forecast A result from [compare_demand_forecasts()].
 #' @param interval `day` keeps one point per holdout date. `week` sums to the
@@ -353,8 +367,8 @@ plot_forecast <- function(forecast, interval = c("day", "week")) {
   long <- tibble(
     date = rep(predictions$date, 3),
     series = factor(
-      rep(c("Actual", "Seasonal baseline", "Demand model"), each = nrow(predictions)),
-      levels = c("Actual", "Seasonal baseline", "Demand model")
+      rep(c("Actual", "Seasonal baseline", "Calendar regression"), each = nrow(predictions)),
+      levels = c("Actual", "Seasonal baseline", "Calendar regression")
     ),
     value = c(predictions$actual, predictions$seasonal_baseline, predictions$demand_model)
   )
@@ -368,19 +382,19 @@ plot_forecast <- function(forecast, interval = c("day", "week")) {
     scale_color_manual(values = c(
       "Actual" = "#000000",
       "Seasonal baseline" = "#0072B2",
-      "Demand model" = "#E69F00"
+      "Calendar regression" = "#E69F00"
     )) +
     ggplot2::scale_linetype_manual(values = c(
       "Actual" = "solid",
       "Seasonal baseline" = "dashed",
-      "Demand model" = "solid"
+      "Calendar regression" = "solid"
     )) +
     scale_y_continuous(labels = label_comma()) +
     labs(
       title = if (interval == "week") {
-        "Holdout forecast of observed demand, by week"
+        "Holdout forecast of observed rounds, by week"
       } else {
-        "Holdout forecast of observed demand"
+        "Holdout forecast of observed rounds"
       },
       subtitle = sprintf(
         "%s%s",
@@ -390,6 +404,7 @@ plot_forecast <- function(forecast, interval = c("day", "week")) {
       x = NULL,
       y = "Observed outcome",
       color = NULL,
+      linetype = NULL,
       caption = if (interval == "week") {
         "Weekly sums of the chronological holdout, including zero-round days. Predictions are observed counts, not latent demand and not a price effect."
       } else {
@@ -406,7 +421,7 @@ plot_forecast <- function(forecast, interval = c("day", "week")) {
 #' @export
 print.golfops_forecast <- function(x, ...) {
   cat(sprintf(
-    "Demand forecast for %s%s\nHoldout starts %s. Training rows: %s. Rows used in the fit: %s.\n\n",
+    "Forecast of observed rounds for %s%s\nHoldout starts %s. Training rows: %s. Rows used in the fit: %s.\n\n",
     x$series,
     if (isTRUE(x$synthetic)) " [synthetic]" else "",
     x$holdout_start,

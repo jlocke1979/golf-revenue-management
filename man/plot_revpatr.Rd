@@ -17,3 +17,7 @@ One line for total revenue and one line for green fees. Each point is
 that year's revenue divided by the daylight estimate of rounds. See
 \code{\link[=revenue_per_available_round]{revenue_per_available_round()}}.
 }
+\details{
+Applicability: the same daylight denominator. This is not tee-sheet
+RevPATR. Dobson Ranch has no tee sheet in this package.
+}

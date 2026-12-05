@@ -14,7 +14,7 @@
 ## usethis namespace: end
 NULL
 
-#' Column names in the City of Mesa Dobson Ranch export
+#' Column names in the City of Mesa Dobson Ranch export (Dobson)
 #'
 #' @return A character vector of the 23 catalog field names, in catalog order.
 #' @export
@@ -31,7 +31,7 @@ dobson_column_names <- function() {
   )
 }
 
-#' Path to the bundled Dobson Ranch example extract
+#' Path to the bundled Dobson Ranch example extract (Dobson)
 #'
 #' @return Absolute path to the CSV shipped in `inst/extdata`.
 #' @export

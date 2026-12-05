@@ -60,6 +60,10 @@ control or a group only when you name the column. It does not convert
 units. A numeric control enters as a straight line. A column named in
 \code{group} enters as a set of fixed effects.
 
+Applicability: general, on a table you supply, or on a sample from
+\code{\link[=simulate_elasticity_sample]{simulate_elasticity_sample()}}. This function does not read Dobson Ranch.
+A coefficient here is not a Dobson posted-price elasticity.
+
 The logarithm is defined for positive numbers. Rows with a missing, zero,
 or negative rounds or price value are excluded, as are rows with a missing
 control or group value. \code{n_excluded} counts each excluded row once.

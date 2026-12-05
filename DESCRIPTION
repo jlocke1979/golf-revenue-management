@@ -1,5 +1,5 @@
 Package: golfops
-Title: Golf Participation and Revenue Summaries
+Title: Revenue Management Analytics for Golf Courses
 Version: 0.4.0
 Authors@R:
     person("Justin", "Locke", , "justinrlocke@gmail.com",
@@ -14,9 +14,14 @@ Description: Summarizes municipal golf participation, daylight-estimated
     least-squares associations, not course-clustered standard errors, and
     the synthetic samples are not a Dobson posted-price elasticity.
     Labeled synthetic examples cover a tournament ticket series and one
-    municipal tee sheet.
+    municipal tee sheet. The vignettes and the function reference are
+    organized in four parts: supply and capacity, demand and forecasting,
+    revenue and pricing, and scenarios.     Those parts organize the package. value_inventory() prices unused
+    daylight rounds at a yield and capture rate supplied by the user. That
+    calculation excludes
+    incremental cost and does not measure unmet demand.
 License: MIT + file LICENSE
-URL: https://jlocke1979.github.io/golf-revenue-management,
+URL: https://jlocke1979.github.io/golf-revenue-management/,
     https://github.com/jlocke1979/golf-revenue-management,
     https://data.mesaaz.gov/Parks-Recreation-and-Community-Facilities/Dobson-Ranch-Golf-Rounds/24g5-hb8k
 Config/Needs/website: pkgdown

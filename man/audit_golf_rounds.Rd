@@ -2,7 +2,7 @@
 % Please edit documentation in R/audit.R
 \name{audit_golf_rounds}
 \alias{audit_golf_rounds}
-\title{Audit a prepared Dobson Ranch table}
+\title{Audit a prepared Dobson Ranch table (Dobson)}
 \usage{
 audit_golf_rounds(data)
 }

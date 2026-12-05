@@ -1,9 +1,12 @@
-#' Dobson Ranch daily rounds as a demand series
+#' Dobson Ranch daily rounds as a demand series (Dobson)
 #'
 #' Uses [dobson_operating_daily()]. Zero-round days stay in the series and out
 #' of the fit. The extract does not label them closed, and this series does
 #' not mark them closed. `capacity` is the city's daylight estimate. Days above
 #' that estimate remain observed play.
+#'
+#' Applicability: Dobson Ranch. The outcome column is recorded rounds. The
+#' name says demand. The series does not add rounds that were not played.
 #'
 #' @param rounds Optional result of [prepare_dobson_rounds()]. The bundled
 #'   extract is read when this is omitted.
@@ -28,11 +31,16 @@ dobson_rounds_demand <- function(rounds = NULL) {
   )
 }
 
-#' Compare Dobson Ranch round forecasts on a chronological holdout
+#' Compare Dobson Ranch round forecasts on a chronological holdout (Dobson)
 #'
 #' The seasonal baseline is the training mean for the same weekday and month.
 #' The demand model is a linear regression of observed rounds on weekday and
-#' month. The default holdout is calendar year 2025.
+#' month. The default holdout is calendar year 2025. Scores on that holdout
+#' use the recorded 2025 rounds, so they are retrospective. They were not
+#' available during 2025.
+#'
+#' Applicability: Dobson Ranch. The scored outcome is recorded rounds, not
+#' latent demand.
 #'
 #' @param demand Optional series from [dobson_rounds_demand()].
 #' @param holdout_start First date of the test period.

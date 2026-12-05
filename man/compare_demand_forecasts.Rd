@@ -27,4 +27,10 @@ A \code{golfops_forecast} list.
 The split is chronological. Both forecasts are fit on the training period
 only. Scores are reported for every test row and, when some test rows were
 kept out of the fit, for the test rows that were eligible for fitting.
+Holdout scores compare predictions with outcomes already in the table, so
+a holdout that includes those dates is retrospective.
+}
+\details{
+Applicability: any \code{golfops_demand} table. The outcome is the observed
+count stored there, not latent demand.
 }

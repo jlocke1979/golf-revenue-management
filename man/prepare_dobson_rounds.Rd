@@ -2,7 +2,7 @@
 % Please edit documentation in R/prepare.R
 \name{prepare_dobson_rounds}
 \alias{prepare_dobson_rounds}
-\title{Prepare the City of Mesa Dobson Ranch rounds export}
+\title{Prepare the City of Mesa Dobson Ranch rounds export (Dobson)}
 \usage{
 prepare_dobson_rounds(
   path = dobson_rounds_example(),

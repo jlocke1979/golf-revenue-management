@@ -1,4 +1,4 @@
-#' Historical weather for the Dobson Ranch operating window
+#' Historical weather for the Dobson Ranch operating window (Dobson)
 #'
 #' Reads the bundled NOAA GHCND extract. Temperature and wind are Phoenix Sky
 #' Harbor (`USW00023183`), about 13.91 km from the course centroid.
@@ -217,6 +217,10 @@ prepare_dobson_weather <- function(path = NULL) {
 #'
 #' `theoretical_capacity` is the capacity column you pass in. This function
 #' does not change [course_capacity()] or `rounds_possible`.
+#'
+#' Applicability: general, for any table with a date and a capacity column.
+#' A precipitation or wind cutoff is a scenario you state. It is not a closure
+#' detected from Dobson operations.
 #'
 #' The primary adjustments are a confirmed closure, a stated unavailable
 #' fraction, or stated unavailable hours. Hours reduce theoretical capacity

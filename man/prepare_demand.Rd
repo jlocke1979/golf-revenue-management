@@ -42,3 +42,7 @@ table so they can be scored, and they are left out of model fitting.
 Capacity, when supplied, is stored for documentation. It is not used to
 invent unobserved demand.
 }
+\details{
+Applicability: general. You name the date and outcome columns. Nothing in
+this function reads the Dobson file.
+}

@@ -1,6 +1,6 @@
-# Golf participation, utilization, and revenue
+# Revenue management analytics for golf courses
 
-`golfops` 0.4.0 summarizes unused capacity and revenue for Dobson Ranch from the City of Mesa daily operating extract. It is for a golf course director, an owner or operator, or a revenue analyst counseling the course. A later check can use a tee sheet once start times and players per group are available. Operating charts share one daily sample. The package prepares the file, shows utilization of the daylight estimate, summarizes revenue relationships, runs pricing scenarios whose volume changes are typed in by the user, and compares a seasonal baseline with one interpretable forecast of observed daily rounds.
+`golfops` 0.4.0 is revenue-management analytics for a golf course. The vignettes and the function reference are organized in four parts: supply and capacity, demand and forecasting, revenue and pricing, and scenarios and simulations. Those parts organize the analysis. They are not a definition of revenue management. This version summarizes unused daylight capacity and revenue for Dobson Ranch from the City of Mesa daily operating extract. It is for a golf course director, an owner or operator, or a revenue analyst counseling the course. A later check can use a tee sheet once start times and players per group are available. Operating charts share one daily sample. The package prepares the file, shows utilization of the daylight estimate, summarizes revenue relationships, values unused daylight rounds at a yield and capture rate you supply, runs pricing scenarios whose volume changes are typed in by the user, and compares a seasonal baseline with one interpretable forecast of observed daily rounds.
 
 The extract has no tee time, posted rate, or booking timestamp. Scenarios are accounting illustrations. They are not price elasticities and not recommended tee-time prices. Forecasts predict observed rounds. They do not estimate latent demand on days at or above the daylight capacity.
 
@@ -38,6 +38,7 @@ The 2026-04-30 API total is \$55,134.93. The CSV total is \$55,135. Component su
 | `summarize_utilization()` | `summarize_golf_rounds()`, `plot_utilization_heatmap()` | Delivered at day, week, weekday, month, season, and year. Capacity is labeled as the daylight estimate unless an operating calendar supplies a better basis |
 | `plot_tee_patterns()` | `plot_participation()`, `plot_daylight_share()`, `plot_revenue()`, `plot_seasonal_overlay()`, `plot_utilization_heatmap()` | Delivered for weekday, week, month-of-year, and a daily utilization calendar. The daylight-share charts are box plots of each open day. Time of day is an empty panel until tee times exist. Not a tee-time heatmap |
 | `simulate_pricing()` | `simulate_price_volume()` | Delivered with user-supplied demand assumptions |
+| Unused-inventory value | `value_inventory()` | Delivered. Prices unused daylight rounds at a capture rate, a green-fee yield or discount, and an ancillary amount per incremental round. Incremental cost is excluded. The result is not unmet demand, lost revenue, or a forecast |
 | `compare_course_rates()`, `compare_pass_value()` |  | Not in this version. No rate card or pass file is in the extract |
 | `estimate_event_tradeoff()` | `tournament_breakeven()` | A full-day or user-supplied partial-day baseline. Contribution is omitted until costs and margins are supplied. Not an estimated tradeoff and not a quote |
 
@@ -51,7 +52,7 @@ Period yields are ratios of sums. They are not averages of daily yields. `simula
 
 ## Worked example
 
-The vignette `dobson-ranch` loads the bundled extract and uses the shared daily sample for the capacity charts and the weekday, month, and season utilization tables. Days with no recorded play are left out of those tables. The October zero-round stretches are part of that omission and are not marked as confirmed closures. The same sample is used for seasonal overlays, a utilization heatmap, revenue ratios, the 2025 scenarios, and an illustrative tournament baseline. One scenario raises realized green-fee yield 10 percent and lowers rounds 5 percent. That 5 percent is an assumption, not a result.
+Vignette 1.1, `dobson-ranch`, loads the bundled extract and uses the shared daily sample for the capacity charts and the weekday, month, and season utilization tables. Days with no recorded play are left out of those tables. The October zero-round stretches are part of that omission and are not marked as confirmed closures. The same sample is used for seasonal overlays, a utilization heatmap, revenue ratios, the 2025 scenarios, and an illustrative tournament baseline. One scenario raises realized green-fee yield 10 percent and lowers rounds 5 percent. That 5 percent is an assumption, not a result. Vignette 4.1, `inventory-valuation`, prices the 2025 played-day daylight gap with `value_inventory()`. The 24,169 unused rounds and the facility revenue of about $102 per played round are recorded results. Any capture rate, discount, or ancillary amount on top of them is an assumption.
 
 ```r
 library(golfops)
@@ -92,13 +93,13 @@ The raw export lives in `sources/` and is read-only. The package reads `inst/ext
 
 ## Weather and a synthetic price association
 
-`prepare_dobson_weather()` reads a NOAA GHCND extract retrieved on 2026-11-19. Temperature and wind are Phoenix Sky Harbor, 13.91 km from the course centroid. Precipitation is the Mesa 4.3 SW gauge, 0.81 km away, with Sky Harbor precipitation kept in a separate column. The vignette reads the bundled file. It does not download weather.
+`prepare_dobson_weather()` reads a NOAA GHCND extract retrieved on 2026-11-19. Temperature and wind are Phoenix Sky Harbor, 13.91 km from the course centroid. Precipitation is the Mesa 4.3 SW gauge, 0.81 km away, with Sky Harbor precipitation kept in a separate column. Vignette 1.3, `weather-and-elasticity`, reads the bundled file. It does not download weather. The log-log checks are in vignette 4.2, `synthetic-price-elasticity`.
 
 `playable_capacity()` keeps the supplied theoretical capacity. A confirmed closure, a stated unavailable fraction, or stated unavailable hours can reduce it. Hours are proportional to daylight hours and are not inferred from a daily weather total. A precipitation or wind threshold is a separate scenario and is labeled as an assumption. High temperature does not reduce capacity.
 
 `estimate_price_elasticity()` fits log rounds on log price. The standard errors are ordinary least squares from `lm()`. They are not the course-clustered standard errors in Enz and Canina (2016). `simulate_elasticity_sample()` builds four synthetic samples, including two customer-mix cases. `simulate_price_volume()` is unchanged and still applies a volume change supplied by the user. The forecast formula is unchanged and still refuses observed weather when the role is a forecast.
 
-The operating extract has no posted price and no rate code. The rate-fences vignette summarizes a Dobson Ranch guide dated September 16, 2026. That guide is later than the extract and is not an input to the yield, forecast, or elasticity calculations. The elasticity vignette does not regress rounds on realized green-fee yield.
+The operating extract has no posted price and no rate code. Vignette 3.4, `rate-fences`, summarizes a Dobson Ranch guide dated September 16, 2026. That guide is later than the extract and is not an input to the yield, forecast, or elasticity calculations. Vignette 4.2 does not regress rounds on realized green-fee yield.
 
 Enz, Cathy A., and Linda Canina. 2016. "Competitive Pricing in the Golf Industry." Cornell University, School of Hotel Administration. https://hdl.handle.net/1813/72428. Journal version: *Journal of Revenue and Pricing Management* 16 (2): 139–153. https://doi.org/10.1057/s41272-016-0075-8.
 

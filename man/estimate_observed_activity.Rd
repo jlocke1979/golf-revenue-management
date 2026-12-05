@@ -2,7 +2,7 @@
 % Please edit documentation in R/estimate.R
 \name{estimate_observed_activity}
 \alias{estimate_observed_activity}
-\title{Estimate Dobson rounds and green-fee revenue for specific dates}
+\title{Estimate Dobson rounds and green-fee revenue for specific dates (Dobson)}
 \usage{
 estimate_observed_activity(
   dates,
@@ -38,9 +38,16 @@ weekday-and-month seasonal mean, and one linear model of observed rounds on
 weekday and month. Both are fit on played days before the holdout. The
 residual band is the 10th and 90th percentile of eligible holdout errors.
 It is an empirical band from that holdout, not a regression confidence
-interval, and it is not widened automatically for a longer horizon.
+interval, and it is not widened automatically for a longer horizon. The
+band uses the whole holdout. A date inside the holdout therefore uses
+errors from other holdout days, including later days. A March date in a
+2025 holdout uses the rest of 2025. That band was not available in March
+2025.
 }
 \details{
+Applicability: Dobson Ranch operating days. The outcome is recorded rounds,
+not latent demand.
+
 Green-fee revenue is the rounds estimate times realized green-fee yield on
 played training days. Yield is a ratio of sums. It is not a posted price.
 The band around revenue uses that same yield, so it does not add a separate

@@ -5,6 +5,10 @@
 #' `price_change = 0.10` to mean a 10 percent higher realized green-fee yield,
 #' not a 10 percent higher posted rack rate. Set `volume_change` yourself.
 #'
+#' Applicability: daily `golfops_rounds` rows, including a filtered Dobson
+#' operating sample. The price is realized yield, not a posted rate. For a
+#' value of unused daylight rounds, use [value_inventory()].
+#'
 #' Ancillary revenue is total revenue minus green fees. `hold_constant` leaves
 #' that remainder at its observed dollar amount. `scale_with_rounds` multiplies
 #' it by the same ratio applied to rounds after any daylight cap.

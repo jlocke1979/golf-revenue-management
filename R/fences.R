@@ -1,4 +1,4 @@
-#' Rate fences on the Peoria posted card
+#' Rate fences on the Peoria posted card (Peoria)
 #'
 #' The sheet is transcribed in this function. The original file is not
 #' bundled. These prices are not Dobson Ranch or City of Mesa rates.
@@ -64,7 +64,7 @@ peoria_rate_fences <- function() {
   )
 }
 
-#' Posted prices from the Peoria rate sheet
+#' Posted prices from the Peoria rate sheet (Peoria)
 #'
 #' Ten products from the Peoria weekday and weekend price sheet, version 2.
 #' The sheet is transcribed here. The original file is not bundled, and these

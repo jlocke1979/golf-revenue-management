@@ -22,4 +22,7 @@ with \code{include_in_fit} TRUE and does not see test outcomes.
 \details{
 Predictions are not clipped at capacity. A prediction above capacity is
 still a prediction of observed play, not an estimate of unmet demand.
+
+Applicability: general, on tables from \code{\link[=prepare_demand]{prepare_demand()}}. The prediction
+is of the observed outcome in that table.
 }

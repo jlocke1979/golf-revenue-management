@@ -1,39 +1,179 @@
-url: https://jlocke1979.github.io/golf-revenue-management
+url: https://jlocke1979.github.io/golf-revenue-management/
 
 template:
   bootstrap: 5
 
+reference:
+- title: Supply and Capacity
+  desc: >
+    Daylight and tee-sheet capacity, utilization, and the standardized
+    course tables. A title ending in (Dobson) reads the City of Mesa extract.
+    A title ending in (Peoria) is the Peoria rate card, not Dobson Ranch.
+    Those marks are used in every section. A title without a mark is
+    general-purpose, follows the golfops daily schema, or is synthetic.
+    course_capacity() and daily_utilization() are general tee-sheet tools.
+    playable_capacity() applies a threshold you state. summarize_golf_rounds()
+    is the golfops_rounds summary, including open_daylight_rounds.
+    The four groups organize the reference.
+  contents:
+  - golfops-package
+  - apply_operating_capacity
+  - audit_golf_rounds
+  - course_capacity
+  - course_period
+  - course_weather
+  - daily_utilization
+  - dobson_column_names
+  - dobson_course_period
+  - dobson_operating_daily
+  - dobson_rounds
+  - dobson_rounds_example
+  - future_operator_exports
+  - metric_definitions
+  - operating_calendar
+  - playable_capacity
+  - plot_calendar_day
+  - plot_capacity_demand
+  - plot_daylight_share
+  - plot_seasonal_overlay
+  - plot_utilization_heatmap
+  - prepare_dobson_rounds
+  - prepare_dobson_weather
+  - review_dobson_anomalies
+  - sample_tee_sheet
+  - seasonal_overlay_data
+  - summarize_golf_rounds
+  - utilization_calendar
+- title: Demand and Forecasting
+  desc: >
+    Observed golfer activity and chronological forecasts of recorded rounds.
+    prepare_demand(), the seasonal baseline, and the linear model are general.
+    forecast_dobson_rounds() and estimate_observed_activity() read the Dobson
+    extract. The 2025 holdout band is retrospective.
+    synthetic_tournament_tickets() is a demonstration series, not Dobson Ranch.
+    Course marks are explained under Supply and Capacity.
+  contents:
+  - compare_demand_forecasts
+  - course_events
+  - dobson_rounds_demand
+  - estimate_observed_activity
+  - evaluate_forecast
+  - forecast_demand_model
+  - forecast_dobson_rounds
+  - forecast_seasonal_baseline
+  - forecast_tournament_tickets
+  - plot_annual_golfers
+  - plot_forecast
+  - plot_monthly_golfers
+  - plot_participation
+  - prepare_demand
+  - split_chronological
+  - synthetic_tournament_tickets
+- title: Revenue and Pricing
+  desc: >
+    Historical revenue and yield on the golfops_rounds schema, plus posted
+    rate fences. revenue_per_available_round() divides by the daylight
+    estimate, not by tee times. peoria_rate_card() and peoria_rate_fences()
+    are Peoria prices, not Dobson Ranch. Course marks are explained under
+    Supply and Capacity.
+  contents:
+  - course_revenue
+  - dobson_course_revenue
+  - join_course_revenue
+  - peoria_rate_card
+  - peoria_rate_fences
+  - plot_annual_carts
+  - plot_annual_revenue
+  - plot_annual_revenue_mix
+  - plot_monthly_carts
+  - plot_revenue
+  - plot_revenue_by_golfers
+  - plot_revenue_mix
+  - plot_revpatr
+  - revenue_per_available_round
+  - revenue_per_golfer
+  - revenue_relationships
+- title: Scenarios and Simulations
+  desc: >
+    Inventory valuation, price-volume scenarios, tournament baselines, and
+    synthetic price associations. value_inventory() and
+    simulate_price_volume() use assumptions you supply.
+    estimate_price_elasticity() is ordinary least squares on a caller-supplied
+    or synthetic table. Course marks are explained under Supply and Capacity.
+  contents:
+  - aggregate_segment_rounds
+  - apply_volume_scenario
+  - estimate_price_elasticity
+  - simulate_elasticity_sample
+  - simulate_price_volume
+  - tournament_breakeven
+  - value_inventory
+
 articles:
-- title: Vignettes
-  desc: Dobson Ranch operating analysis, in the order the figures depend on one another.
+- title: Supply and Capacity
+  desc: >
+    Daylight capacity, utilization, and stated playable-capacity scenarios.
+    The four groups organize the articles.
   contents:
   - dobson-ranch
   - operational-opportunities
+  - weather-and-elasticity
+- title: Demand and Forecasting
+  desc: Observed golfer activity and a chronological forecast of recorded rounds.
+  contents:
+  - golfers
   - demand-forecast
+- title: Revenue and Pricing
+  desc: >
+    Historical revenue, yield, and posted rate fences. The Peoria card is a
+    different course.
+  contents:
   - revenue-and-golfers
   - dollars-per-golfer
   - correlations-and-relationships
-  - weather-and-elasticity
   - rate-fences
+- title: Scenarios and Simulations
+  desc: >
+    Inventory valuation and synthetic price associations. Assumptions are
+    typed in. They are not estimated demand.
+  contents:
+  - inventory-valuation
+  - synthetic-price-elasticity
 
 navbar:
   components:
     articles:
       text: Vignettes
       menu:
-      - text: "1. Capacity and utilization"
+      - text: Articles
+        href: articles/index.html
+      - text: Supply and Capacity
+        href: articles/index.html#supply-and-capacity
+      - text: "1.1 Course Capacity and Utilization"
         href: articles/dobson-ranch.html
-      - text: "2. Heatmap: Month and Days"
+      - text: "1.2 Month and Weekday Utilization"
         href: articles/operational-opportunities.html
-      - text: "3. Forecasting observed demand"
-        href: articles/demand-forecast.html
-      - text: "4. Revenue and golfers"
-        href: articles/revenue-and-golfers.html
-      - text: "5. Yield per round"
-        href: articles/dollars-per-golfer.html
-      - text: "6. Correlation: Daily Rounds Played vs Daily Revenues"
-        href: articles/correlations-and-relationships.html
-      - text: "7. Weather and playable capacity"
+      - text: "1.3 Weather and Playable Capacity"
         href: articles/weather-and-elasticity.html
-      - text: "8. Rate fences"
+      - text: Demand and Forecasting
+        href: articles/index.html#demand-and-forecasting
+      - text: "2.1 Understanding Golfer Activity"
+        href: articles/golfers.html
+      - text: "2.2 Forecasting Observed Rounds"
+        href: articles/demand-forecast.html
+      - text: Revenue and Pricing
+        href: articles/index.html#revenue-and-pricing
+      - text: "3.1 Understanding Golf Course Revenue"
+        href: articles/revenue-and-golfers.html
+      - text: "3.2 Yield per Round"
+        href: articles/dollars-per-golfer.html
+      - text: "3.3 Revenue and Participation Relationships"
+        href: articles/correlations-and-relationships.html
+      - text: "3.4 Rate Fences"
         href: articles/rate-fences.html
+      - text: Scenarios and Simulations
+        href: articles/index.html#scenarios-and-simulations
+      - text: "4.1 Inventory Valuation and Business Opportunities"
+        href: articles/inventory-valuation.html
+      - text: "4.2 Synthetic Price Elasticity"
+        href: articles/synthetic-price-elasticity.html
