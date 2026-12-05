@@ -44,7 +44,26 @@ summarize_golf_rounds(
 
 ## Value
 
-A tibble of class `golfops_summary`.
+A tibble of class `golfops_summary`. Capacity and yield columns are
+`rounds_possible`, `open_daylight_rounds`, `rounds_above_daylight`,
+`utilization`, `green_fee_per_played_round`,
+`total_revenue_per_played_round`, `green_fee_per_daylight_round`, and
+`total_revenue_per_daylight_round`. There is no
+ancillary-per-played-round column. Ancillary on zero-round days stays
+inside `ancillary_revenue`.
+
+## Details
+
+Applicability: a `golfops_rounds` table. On Dobson Ranch,
+`rounds_possible` is the city's daylight estimate, not a tee sheet.
+`open_daylight_rounds` is each day's `rounds_possible` minus rounds
+played, floored at zero, then summed. A zero-round day therefore counts
+as unused daylight. `rounds_above_daylight` is the opposite gap and is
+not subtracted from `open_daylight_rounds`. `n_zero_round_rows` and
+`n_above_capacity_rows` count those days. `utilization` is rounds played
+divided by `rounds_possible`, so zero-round days pull it down.
+[`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md)
+reports the played-day gap and the zero-round gap separately.
 
 ## Examples
 

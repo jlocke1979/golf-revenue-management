@@ -23,3 +23,8 @@ revenue_per_available_round(data)
 ## Value
 
 A data frame with one row per revenue type and year.
+
+## Details
+
+Applicability: Dobson-shaped daily `golfops_rounds` rows. The name says
+available round. The denominator is `rounds_possible`.

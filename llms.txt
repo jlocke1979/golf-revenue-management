@@ -1,14 +1,20 @@
-# Golf participation, utilization, and revenue
+# Revenue management analytics for golf courses
 
-`golfops` 0.4.0 summarizes unused capacity and revenue for Dobson Ranch
-from the City of Mesa daily operating extract. It is for a golf course
-director, an owner or operator, or a revenue analyst counseling the
-course. A later check can use a tee sheet once start times and players
-per group are available. Operating charts share one daily sample. The
-package prepares the file, shows utilization of the daylight estimate,
-summarizes revenue relationships, runs pricing scenarios whose volume
-changes are typed in by the user, and compares a seasonal baseline with
-one interpretable forecast of observed daily rounds.
+`golfops` 0.4.0 is revenue-management analytics for a golf course. The
+vignettes and the function reference are organized in four parts: supply
+and capacity, demand and forecasting, revenue and pricing, and scenarios
+and simulations. Those parts organize the analysis. They are not a
+definition of revenue management. This version summarizes unused
+daylight capacity and revenue for Dobson Ranch from the City of Mesa
+daily operating extract. It is for a golf course director, an owner or
+operator, or a revenue analyst counseling the course. A later check can
+use a tee sheet once start times and players per group are available.
+Operating charts share one daily sample. The package prepares the file,
+shows utilization of the daylight estimate, summarizes revenue
+relationships, values unused daylight rounds at a yield and capture rate
+you supply, runs pricing scenarios whose volume changes are typed in by
+the user, and compares a seasonal baseline with one interpretable
+forecast of observed daily rounds.
 
 The extract has no tee time, posted rate, or booking timestamp.
 Scenarios are accounting illustrations. They are not price elasticities
@@ -82,6 +88,7 @@ analysis:
 | `summarize_utilization()` | [`summarize_golf_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/summarize_golf_rounds.md), [`plot_utilization_heatmap()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_utilization_heatmap.md) | Delivered at day, week, weekday, month, season, and year. Capacity is labeled as the daylight estimate unless an operating calendar supplies a better basis |
 | `plot_tee_patterns()` | [`plot_participation()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_participation.md), [`plot_daylight_share()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_daylight_share.md), [`plot_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_revenue.md), [`plot_seasonal_overlay()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_seasonal_overlay.md), [`plot_utilization_heatmap()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_utilization_heatmap.md) | Delivered for weekday, week, month-of-year, and a daily utilization calendar. The daylight-share charts are box plots of each open day. Time of day is an empty panel until tee times exist. Not a tee-time heatmap |
 | `simulate_pricing()` | [`simulate_price_volume()`](https://jlocke1979.github.io/golf-revenue-management/reference/simulate_price_volume.md) | Delivered with user-supplied demand assumptions |
+| Unused-inventory value | [`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md) | Delivered. Prices unused daylight rounds at a capture rate, a green-fee yield or discount, and an ancillary amount per incremental round. Incremental cost is excluded. The result is not unmet demand, lost revenue, or a forecast |
 | `compare_course_rates()`, `compare_pass_value()` |  | Not in this version. No rate card or pass file is in the extract |
 | `estimate_event_tradeoff()` | [`tournament_breakeven()`](https://jlocke1979.github.io/golf-revenue-management/reference/tournament_breakeven.md) | A full-day or user-supplied partial-day baseline. Contribution is omitted until costs and margins are supplied. Not an estimated tradeoff and not a quote |
 
@@ -124,7 +131,7 @@ returned object.
 
 ## Worked example
 
-The vignette `dobson-ranch` loads the bundled extract and uses the
+Vignette 1.1, `dobson-ranch`, loads the bundled extract and uses the
 shared daily sample for the capacity charts and the weekday, month, and
 season utilization tables. Days with no recorded play are left out of
 those tables. The October zero-round stretches are part of that omission
@@ -132,7 +139,12 @@ and are not marked as confirmed closures. The same sample is used for
 seasonal overlays, a utilization heatmap, revenue ratios, the 2025
 scenarios, and an illustrative tournament baseline. One scenario raises
 realized green-fee yield 10 percent and lowers rounds 5 percent. That 5
-percent is an assumption, not a result.
+percent is an assumption, not a result. Vignette 4.1,
+`inventory-valuation`, prices the 2025 played-day daylight gap with
+[`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md).
+The 24,169 unused rounds and the facility revenue of about \$102 per
+played round are recorded results. Any capture rate, discount, or
+ancillary amount on top of them is an assumption.
 
 ``` r
 
@@ -192,8 +204,9 @@ The raw export lives in `sources/` and is read-only. The package reads
 reads a NOAA GHCND extract retrieved on 2026-11-19. Temperature and wind
 are Phoenix Sky Harbor, 13.91 km from the course centroid. Precipitation
 is the Mesa 4.3 SW gauge, 0.81 km away, with Sky Harbor precipitation
-kept in a separate column. The vignette reads the bundled file. It does
-not download weather.
+kept in a separate column. Vignette 1.3, `weather-and-elasticity`, reads
+the bundled file. It does not download weather. The log-log checks are
+in vignette 4.2, `synthetic-price-elasticity`.
 
 [`playable_capacity()`](https://jlocke1979.github.io/golf-revenue-management/reference/playable_capacity.md)
 keeps the supplied theoretical capacity. A confirmed closure, a stated
@@ -214,11 +227,11 @@ is unchanged and still applies a volume change supplied by the user. The
 forecast formula is unchanged and still refuses observed weather when
 the role is a forecast.
 
-The operating extract has no posted price and no rate code. The
-rate-fences vignette summarizes a Dobson Ranch guide dated September 16,
+The operating extract has no posted price and no rate code. Vignette
+3.4, `rate-fences`, summarizes a Dobson Ranch guide dated September 16,
 2026. That guide is later than the extract and is not an input to the
-yield, forecast, or elasticity calculations. The elasticity vignette
-does not regress rounds on realized green-fee yield.
+yield, forecast, or elasticity calculations. Vignette 4.2 does not
+regress rounds on realized green-fee yield.
 
 Enz, Cathy A., and Linda Canina. 2016. “Competitive Pricing in the Golf
 Industry.” Cornell University, School of Hotel Administration.
@@ -237,91 +250,149 @@ City of Mesa. “Dobson Ranch Golf Rounds.” Mesa Open Data, dataset
 
 # Package index
 
-## All functions
+## Supply and Capacity
 
-- [`aggregate_segment_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/aggregate_segment_rounds.md)
-  : Round-weighted daily price from segment rows
+Daylight and tee-sheet capacity, utilization, and the standardized
+course tables. A title ending in (Dobson) reads the City of Mesa
+extract. A title ending in (Peoria) is the Peoria rate card, not Dobson
+Ranch. Those marks are used in every section. A title without a mark is
+general-purpose, follows the golfops daily schema, or is synthetic.
+course_capacity() and daily_utilization() are general tee-sheet tools.
+playable_capacity() applies a threshold you state.
+summarize_golf_rounds() is the golfops_rounds summary, including
+open_daylight_rounds. The four groups organize the reference.
+
+- [`golfops`](https://jlocke1979.github.io/golf-revenue-management/reference/golfops-package.md)
+  [`golfops-package`](https://jlocke1979.github.io/golf-revenue-management/reference/golfops-package.md)
+  : golfops: Revenue Management Analytics for Golf Courses
 - [`apply_operating_capacity()`](https://jlocke1979.github.io/golf-revenue-management/reference/apply_operating_capacity.md)
   : Resolve capacity and operating status for prepared daily rows
-- [`apply_volume_scenario()`](https://jlocke1979.github.io/golf-revenue-management/reference/apply_volume_scenario.md)
-  : Rescale a forecast by an assumed volume change
 - [`audit_golf_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/audit_golf_rounds.md)
-  : Audit a prepared Dobson Ranch table
-- [`compare_demand_forecasts()`](https://jlocke1979.github.io/golf-revenue-management/reference/compare_demand_forecasts.md)
-  : Compare a seasonal baseline with one demand model
+  : Audit a prepared Dobson Ranch table (Dobson)
 - [`course_capacity()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_capacity.md)
   : Daily tee times and player slots from an operating window
-- [`course_events()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_events.md)
-  : Optional event list documented independently of the rounds file
 - [`course_period()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_period.md)
   : One row per course and period for participation
-- [`course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_revenue.md)
-  : Revenue categories for the same course period
 - [`course_weather()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_weather.md)
   : Optional weather observations or forecast-time weather
 - [`daily_utilization()`](https://jlocke1979.github.io/golf-revenue-management/reference/daily_utilization.md)
   : Daily tee-sheet use against a course capacity schedule
 - [`dobson_column_names()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_column_names.md)
-  : Column names in the City of Mesa Dobson Ranch export
+  : Column names in the City of Mesa Dobson Ranch export (Dobson)
 - [`dobson_course_period()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_course_period.md)
-  : Dobson operating rows in the course-period shape
-- [`dobson_course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_course_revenue.md)
-  : Dobson revenue categories in the course-revenue shape
+  : Dobson operating rows in the course-period shape (Dobson)
 - [`dobson_operating_daily()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_operating_daily.md)
   : Daily Dobson Ranch rows used for operating charts and forecasts
+  (Dobson)
 - [`dobson_rounds`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_rounds.md)
-  : Dobson Ranch golf rounds and realized revenue
-- [`dobson_rounds_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_rounds_demand.md)
-  : Dobson Ranch daily rounds as a demand series
+  : Dobson Ranch golf rounds and realized revenue (Dobson)
 - [`dobson_rounds_example()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_rounds_example.md)
-  : Path to the bundled Dobson Ranch example extract
-- [`estimate_observed_activity()`](https://jlocke1979.github.io/golf-revenue-management/reference/estimate_observed_activity.md)
-  : Estimate Dobson rounds and green-fee revenue for specific dates
-- [`estimate_price_elasticity()`](https://jlocke1979.github.io/golf-revenue-management/reference/estimate_price_elasticity.md)
-  : Estimate a log-log price association
-- [`evaluate_forecast()`](https://jlocke1979.github.io/golf-revenue-management/reference/evaluate_forecast.md)
-  : Score forecasts against observed outcomes
-- [`forecast_demand_model()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_demand_model.md)
-  : Forecast with one interpretable linear model
-- [`forecast_dobson_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_dobson_rounds.md)
-  : Compare Dobson Ranch round forecasts on a chronological holdout
-- [`forecast_seasonal_baseline()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_seasonal_baseline.md)
-  : Forecast with training means for the same calendar keys
-- [`forecast_tournament_tickets()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_tournament_tickets.md)
-  : Forecast the synthetic tournament with its own model
+  : Path to the bundled Dobson Ranch example extract (Dobson)
 - [`future_operator_exports()`](https://jlocke1979.github.io/golf-revenue-management/reference/future_operator_exports.md)
   : Names of operator exports that are not yet importers
-- [`join_course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/join_course_revenue.md)
-  : Attach revenue to participation without adding a month to a day
 - [`metric_definitions()`](https://jlocke1979.github.io/golf-revenue-management/reference/metric_definitions.md)
   : Definitions for the participation and revenue metrics
 - [`operating_calendar()`](https://jlocke1979.github.io/golf-revenue-management/reference/operating_calendar.md)
   : Optional operating calendar for one course
-- [`peoria_rate_card()`](https://jlocke1979.github.io/golf-revenue-management/reference/peoria_rate_card.md)
-  : Posted prices from the Peoria rate sheet
-- [`peoria_rate_fences()`](https://jlocke1979.github.io/golf-revenue-management/reference/peoria_rate_fences.md)
-  : Rate fences on the Peoria posted card
 - [`playable_capacity()`](https://jlocke1979.github.io/golf-revenue-management/reference/playable_capacity.md)
   : Playable capacity from stated time, closures, or an optional weather
   scenario
-- [`plot_annual_carts()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_carts.md)
-  : Cart rentals by year
-- [`plot_annual_golfers()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_golfers.md)
-  : Golfers by year
-- [`plot_annual_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_revenue.md)
-  : Annual revenue by type
-- [`plot_annual_revenue_mix()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_revenue_mix.md)
-  : Annual revenue mix
 - [`plot_calendar_day()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_calendar_day.md)
   : Capacity or utilization for each calendar day
 - [`plot_capacity_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_capacity_demand.md)
   : Capacity, demand, and utilization for each year
 - [`plot_daylight_share()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_daylight_share.md)
   : Daily share of the daylight estimate
+- [`plot_seasonal_overlay()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_seasonal_overlay.md)
+  : Plot one seasonal series with a line for each year
+- [`plot_utilization_heatmap()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_utilization_heatmap.md)
+  : Calendar heatmap of utilization against resolved capacity
+- [`prepare_dobson_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_dobson_rounds.md)
+  : Prepare the City of Mesa Dobson Ranch rounds export (Dobson)
+- [`prepare_dobson_weather()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_dobson_weather.md)
+  : Historical weather for the Dobson Ranch operating window (Dobson)
+- [`review_dobson_anomalies()`](https://jlocke1979.github.io/golf-revenue-management/reference/review_dobson_anomalies.md)
+  : Review the largest Dobson participation and range-revenue days
+  (Dobson)
+- [`sample_tee_sheet`](https://jlocke1979.github.io/golf-revenue-management/reference/sample_tee_sheet.md)
+  : Synthetic municipal tee sheet
+- [`seasonal_overlay_data()`](https://jlocke1979.github.io/golf-revenue-management/reference/seasonal_overlay_data.md)
+  : January–December values by year for the operating sample
+- [`summarize_golf_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/summarize_golf_rounds.md)
+  : Summarize participation and revenue for one grain
+- [`utilization_calendar()`](https://jlocke1979.github.io/golf-revenue-management/reference/utilization_calendar.md)
+  : Calendar of daily utilization, including dates the extract skipped
+
+## Demand and Forecasting
+
+Observed golfer activity and chronological forecasts of recorded rounds.
+prepare_demand(), the seasonal baseline, and the linear model are
+general. forecast_dobson_rounds() and estimate_observed_activity() read
+the Dobson extract. The 2025 holdout band is retrospective.
+synthetic_tournament_tickets() is a demonstration series, not Dobson
+Ranch. Course marks are explained under Supply and Capacity.
+
+- [`compare_demand_forecasts()`](https://jlocke1979.github.io/golf-revenue-management/reference/compare_demand_forecasts.md)
+  : Compare a seasonal baseline with one demand model
+- [`course_events()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_events.md)
+  : Optional event list documented independently of the rounds file
+- [`dobson_rounds_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_rounds_demand.md)
+  : Dobson Ranch daily rounds as a demand series (Dobson)
+- [`estimate_observed_activity()`](https://jlocke1979.github.io/golf-revenue-management/reference/estimate_observed_activity.md)
+  : Estimate Dobson rounds and green-fee revenue for specific dates
+  (Dobson)
+- [`evaluate_forecast()`](https://jlocke1979.github.io/golf-revenue-management/reference/evaluate_forecast.md)
+  : Score forecasts against observed outcomes
+- [`forecast_demand_model()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_demand_model.md)
+  : Forecast with one interpretable linear model
+- [`forecast_dobson_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_dobson_rounds.md)
+  : Compare Dobson Ranch round forecasts on a chronological holdout
+  (Dobson)
+- [`forecast_seasonal_baseline()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_seasonal_baseline.md)
+  : Forecast with training means for the same calendar keys
+- [`forecast_tournament_tickets()`](https://jlocke1979.github.io/golf-revenue-management/reference/forecast_tournament_tickets.md)
+  : Forecast the synthetic tournament with its own model
+- [`plot_annual_golfers()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_golfers.md)
+  : Golfers by year
 - [`plot_forecast()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_forecast.md)
   : Plot holdout actuals against both forecasts
+- [`plot_monthly_golfers()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_monthly_golfers.md)
+  : Golfers by month
 - [`plot_participation()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_participation.md)
   : Plot rounds or utilization from a summary
+- [`prepare_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_demand.md)
+  : Prepare a demand series for a shared forecast workflow
+- [`split_chronological()`](https://jlocke1979.github.io/golf-revenue-management/reference/split_chronological.md)
+  : Split a demand series on a date, without shuffling
+- [`synthetic_tournament_tickets()`](https://jlocke1979.github.io/golf-revenue-management/reference/synthetic_tournament_tickets.md)
+  : Synthetic ticket sales for a hypothetical golf tournament
+
+## Revenue and Pricing
+
+Historical revenue and yield on the golfops_rounds schema, plus posted
+rate fences. revenue_per_available_round() divides by the daylight
+estimate, not by tee times. peoria_rate_card() and peoria_rate_fences()
+are Peoria prices, not Dobson Ranch. Course marks are explained under
+Supply and Capacity.
+
+- [`course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/course_revenue.md)
+  : Revenue categories for the same course period
+- [`dobson_course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_course_revenue.md)
+  : Dobson revenue categories in the course-revenue shape (Dobson)
+- [`join_course_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/join_course_revenue.md)
+  : Attach revenue to participation without adding a month to a day
+- [`peoria_rate_card()`](https://jlocke1979.github.io/golf-revenue-management/reference/peoria_rate_card.md)
+  : Posted prices from the Peoria rate sheet (Peoria)
+- [`peoria_rate_fences()`](https://jlocke1979.github.io/golf-revenue-management/reference/peoria_rate_fences.md)
+  : Rate fences on the Peoria posted card (Peoria)
+- [`plot_annual_carts()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_carts.md)
+  : Cart rentals by year
+- [`plot_annual_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_revenue.md)
+  : Annual revenue by type
+- [`plot_annual_revenue_mix()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_annual_revenue_mix.md)
+  : Annual revenue mix
+- [`plot_monthly_carts()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_monthly_carts.md)
+  : Cart rentals by month
 - [`plot_revenue()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_revenue.md)
   : Plot realized revenue per round from a summary
 - [`plot_revenue_by_golfers()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_revenue_by_golfers.md)
@@ -330,63 +401,81 @@ City of Mesa. “Dobson Ranch Golf Rounds.” Mesa Open Data, dataset
   : Dollars per golfer, stacked
 - [`plot_revpatr()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_revpatr.md)
   : RevPATR by year
-- [`plot_seasonal_overlay()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_seasonal_overlay.md)
-  : Plot one seasonal series with a line for each year
-- [`plot_utilization_heatmap()`](https://jlocke1979.github.io/golf-revenue-management/reference/plot_utilization_heatmap.md)
-  : Calendar heatmap of utilization against resolved capacity
-- [`prepare_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_demand.md)
-  : Prepare a demand series for a shared forecast workflow
-- [`prepare_dobson_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_dobson_rounds.md)
-  : Prepare the City of Mesa Dobson Ranch rounds export
-- [`prepare_dobson_weather()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_dobson_weather.md)
-  : Historical weather for the Dobson Ranch operating window
 - [`revenue_per_available_round()`](https://jlocke1979.github.io/golf-revenue-management/reference/revenue_per_available_round.md)
   : Revenue per available round by year
 - [`revenue_per_golfer()`](https://jlocke1979.github.io/golf-revenue-management/reference/revenue_per_golfer.md)
   : Revenue per golfer by year
 - [`revenue_relationships()`](https://jlocke1979.github.io/golf-revenue-management/reference/revenue_relationships.md)
   : Historical revenue per dollar of green-fee revenue
-- [`review_dobson_anomalies()`](https://jlocke1979.github.io/golf-revenue-management/reference/review_dobson_anomalies.md)
-  : Review the largest Dobson participation and range-revenue days
-- [`sample_tee_sheet`](https://jlocke1979.github.io/golf-revenue-management/reference/sample_tee_sheet.md)
-  : Synthetic municipal tee sheet
-- [`seasonal_overlay_data()`](https://jlocke1979.github.io/golf-revenue-management/reference/seasonal_overlay_data.md)
-  : January–December values by year for the operating sample
+
+## Scenarios and Simulations
+
+Inventory valuation, price-volume scenarios, tournament baselines, and
+synthetic price associations. value_inventory() and
+simulate_price_volume() use assumptions you supply.
+estimate_price_elasticity() is ordinary least squares on a
+caller-supplied or synthetic table. Course marks are explained under
+Supply and Capacity.
+
+- [`aggregate_segment_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/aggregate_segment_rounds.md)
+  : Round-weighted daily price from segment rows
+- [`apply_volume_scenario()`](https://jlocke1979.github.io/golf-revenue-management/reference/apply_volume_scenario.md)
+  : Rescale a forecast by an assumed volume change
+- [`estimate_price_elasticity()`](https://jlocke1979.github.io/golf-revenue-management/reference/estimate_price_elasticity.md)
+  : Estimate a log-log price association
 - [`simulate_elasticity_sample()`](https://jlocke1979.github.io/golf-revenue-management/reference/simulate_elasticity_sample.md)
   : Synthetic samples with a known price elasticity
 - [`simulate_price_volume()`](https://jlocke1979.github.io/golf-revenue-management/reference/simulate_price_volume.md)
   : Apply a user-specified price and volume scenario
-- [`split_chronological()`](https://jlocke1979.github.io/golf-revenue-management/reference/split_chronological.md)
-  : Split a demand series on a date, without shuffling
-- [`summarize_golf_rounds()`](https://jlocke1979.github.io/golf-revenue-management/reference/summarize_golf_rounds.md)
-  : Summarize participation and revenue for one grain
-- [`synthetic_tournament_tickets()`](https://jlocke1979.github.io/golf-revenue-management/reference/synthetic_tournament_tickets.md)
-  : Synthetic ticket sales for a hypothetical golf tournament
 - [`tournament_breakeven()`](https://jlocke1979.github.io/golf-revenue-management/reference/tournament_breakeven.md)
   : Break-even baseline for hosting a course tournament
-- [`utilization_calendar()`](https://jlocke1979.github.io/golf-revenue-management/reference/utilization_calendar.md)
-  : Calendar of daily utilization, including dates the extract skipped
+- [`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md)
+  : Value unused daylight inventory under stated assumptions
 
 # Articles
 
-### Vignettes
+### Supply and Capacity
 
-Dobson Ranch operating analysis, in the order the figures depend on one
-another.
+Daylight capacity, utilization, and stated playable-capacity scenarios.
+The four groups organize the articles.
 
-- [1. Capacity and
-  utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md):
-- [2. Heatmap: Month and
-  Days](https://jlocke1979.github.io/golf-revenue-management/articles/operational-opportunities.md):
-- [3. Forecasting observed
-  demand](https://jlocke1979.github.io/golf-revenue-management/articles/demand-forecast.md):
-- [4. Revenue and
-  golfers](https://jlocke1979.github.io/golf-revenue-management/articles/revenue-and-golfers.md):
-- [5. Yield per
-  round](https://jlocke1979.github.io/golf-revenue-management/articles/dollars-per-golfer.md):
-- [6. Correlation: Daily Rounds Played vs Daily
-  Revenues](https://jlocke1979.github.io/golf-revenue-management/articles/correlations-and-relationships.md):
-- [7. Weather and playable
-  capacity](https://jlocke1979.github.io/golf-revenue-management/articles/weather-and-elasticity.md):
-- [8. Rate
-  fences](https://jlocke1979.github.io/golf-revenue-management/articles/rate-fences.md):
+- [1.1 Course Capacity and
+  Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md):
+- [1.2 Month and Weekday
+  Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/operational-opportunities.md):
+- [1.3 Weather and Playable
+  Capacity](https://jlocke1979.github.io/golf-revenue-management/articles/weather-and-elasticity.md):
+
+### Demand and Forecasting
+
+Observed golfer activity and a chronological forecast of recorded
+rounds.
+
+- [2.1 Understanding Golfer
+  Activity](https://jlocke1979.github.io/golf-revenue-management/articles/golfers.md):
+- [2.2 Forecasting Observed
+  Rounds](https://jlocke1979.github.io/golf-revenue-management/articles/demand-forecast.md):
+
+### Revenue and Pricing
+
+Historical revenue, yield, and posted rate fences. The Peoria card is a
+different course.
+
+- [3.1 Understanding Golf Course
+  Revenue](https://jlocke1979.github.io/golf-revenue-management/articles/revenue-and-golfers.md):
+- [3.2 Yield per
+  Round](https://jlocke1979.github.io/golf-revenue-management/articles/dollars-per-golfer.md):
+- [3.3 Revenue and Participation
+  Relationships](https://jlocke1979.github.io/golf-revenue-management/articles/correlations-and-relationships.md):
+- [3.4 Rate
+  Fences](https://jlocke1979.github.io/golf-revenue-management/articles/rate-fences.md):
+
+### Scenarios and Simulations
+
+Inventory valuation and synthetic price associations. Assumptions are
+typed in. They are not estimated demand.
+
+- [4.1 Inventory Valuation and Business
+  Opportunities](https://jlocke1979.github.io/golf-revenue-management/articles/inventory-valuation.md):
+- [4.2 Synthetic Price
+  Elasticity](https://jlocke1979.github.io/golf-revenue-management/articles/synthetic-price-elasticity.md):

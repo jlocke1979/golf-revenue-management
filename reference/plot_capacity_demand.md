@@ -58,8 +58,8 @@ green, on a January–December axis and a shared scale. The middle column
 is utilization in ColorBrewer Dark2 purple, from 0 to 120 percent. A
 cross marks a day above 120 percent. The right column is that year's
 utilization heatmap. Its fill is ColorBrewer PRGn: green below the
-median played day, purple above it, and red above 100 percent. A missing
-date is black, and a zero-round day of unknown status is medium-dark
-gray. A cross marks a heatmap day above 120 percent. A zero-round day of
-unknown status and a missing date leave a gap in demand and in the
-utilization line.
+median played day and purple above it, including days above 100 percent.
+A missing date is black, and a zero-round day of unknown status is
+medium-dark gray. A cross marks a heatmap day above 120 percent. A
+zero-round day of unknown status and a missing date leave a gap in
+demand and in the utilization line.

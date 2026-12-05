@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>1. Capacity and utilization • golfops</title>
+<title>1.1 Course Capacity and Utilization • golfops</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="1. Capacity and utilization">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="1.1 Course Capacity and Utilization">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,14 +32,22 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-vignettes" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Vignettes</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes">
-<li><a class="dropdown-item" href="../articles/dobson-ranch.html">1. Capacity and utilization</a></li>
-    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">2. Heatmap: Month and Days</a></li>
-    <li><a class="dropdown-item" href="../articles/demand-forecast.html">3. Forecasting observed demand</a></li>
-    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">4. Revenue and golfers</a></li>
-    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">5. Yield per round</a></li>
-    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">6. Correlation: Daily Rounds Played vs Daily Revenues</a></li>
-    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">7. Weather and playable capacity</a></li>
-    <li><a class="dropdown-item" href="../articles/rate-fences.html">8. Rate fences</a></li>
+<li><a class="dropdown-item" href="../articles/index.html">Articles</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#supply-and-capacity">Supply and Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/dobson-ranch.html">1.1 Course Capacity and Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">1.2 Month and Weekday Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">1.3 Weather and Playable Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#demand-and-forecasting">Demand and Forecasting</a></li>
+    <li><a class="dropdown-item" href="../articles/golfers.html">2.1 Understanding Golfer Activity</a></li>
+    <li><a class="dropdown-item" href="../articles/demand-forecast.html">2.2 Forecasting Observed Rounds</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#revenue-and-pricing">Revenue and Pricing</a></li>
+    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">3.1 Understanding Golf Course Revenue</a></li>
+    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">3.2 Yield per Round</a></li>
+    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">3.3 Revenue and Participation Relationships</a></li>
+    <li><a class="dropdown-item" href="../articles/rate-fences.html">3.4 Rate Fences</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#scenarios-and-simulations">Scenarios and Simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/inventory-valuation.html">4.1 Inventory Valuation and Business Opportunities</a></li>
+    <li><a class="dropdown-item" href="../articles/synthetic-price-elasticity.html">4.2 Synthetic Price Elasticity</a></li>
   </ul>
 </li>
       </ul>
@@ -61,7 +69,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>1. Capacity and utilization</h1>
+      <h1>1.1 Course Capacity and Utilization</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/jlocke1979/golf-revenue-management/blob/main/vignettes/dobson-ranch.Rmd" class="external-link"><code>vignettes/dobson-ranch.Rmd</code></a></small>
@@ -71,7 +79,7 @@
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management">golfops</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management/">golfops</a></span><span class="op">)</span></span>
 <span><span class="va">sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dobson_operating_daily.html">dobson_operating_daily</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">open</span> <span class="op">&lt;-</span> <span class="va">sample</span><span class="op">[</span><span class="va">sample</span><span class="op">$</span><span class="va">rounds_played</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span></span>
 <span><span class="va">october_zero</span> <span class="op">&lt;-</span> <span class="va">sample</span><span class="op">$</span><span class="va">date</span><span class="op">[</span><span class="va">sample</span><span class="op">$</span><span class="va">flag_zero_rounds</span> <span class="op">&amp;</span> <span class="va">sample</span><span class="op">$</span><span class="va">month</span> <span class="op">==</span> <span class="st">"October"</span><span class="op">]</span></span>
@@ -107,8 +115,9 @@ above 120 percent. A day with no play is left off that line.</p>
 city file does not say the course was closed. Those days stay out of the
 utilization line, and <code>rounds_possible</code> is not reduced. The
 other zero-round day is 2022-11-12. Nobody played, so that day is left
-off the utilization line too. The daily calendar for these years is in
-Heatmap: Month and Days.</p>
+off the utilization line too. The month-and-weekday chart for these
+years is in <a href="operational-opportunities.html">1.2 Month and
+Weekday Utilization</a>.</p>
 <div class="section level2">
 <h2 id="golfers">Golfers<a class="anchor" aria-label="anchor" href="#golfers"></a>
 </h2>

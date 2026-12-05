@@ -58,3 +58,8 @@ prepare_demand(
 ## Value
 
 A `golfops_demand` tibble.
+
+## Details
+
+Applicability: general. You name the date and outcome columns. Nothing
+in this function reads the Dobson file.

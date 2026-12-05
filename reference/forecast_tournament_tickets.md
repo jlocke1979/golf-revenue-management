@@ -32,7 +32,7 @@ A `golfops_forecast` list with `synthetic` TRUE.
 
 ``` r
 forecast_tournament_tickets()
-#> Demand forecast for synthetic_cedar_municipal_classic_tickets [synthetic]
+#> Forecast of observed rounds for synthetic_cedar_municipal_classic_tickets [synthetic]
 #> Holdout starts 2025-01-01. Training rows: 180. Rows used in the fit: 180.
 #> 
 #> # A tibble: 2 × 6

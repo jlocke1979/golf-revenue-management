@@ -29,3 +29,7 @@ A list with `predicted` and `model`.
 
 Predictions are not clipped at capacity. A prediction above capacity is
 still a prediction of observed play, not an estimate of unmet demand.
+
+Applicability: general, on tables from
+[`prepare_demand()`](https://jlocke1979.github.io/golf-revenue-management/reference/prepare_demand.md).
+The prediction is of the observed outcome in that table.

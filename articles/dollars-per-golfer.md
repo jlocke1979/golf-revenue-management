@@ -1,4 +1,4 @@
-# 5. Yield per round
+# 3.2 Yield per Round
 
 ``` r
 
@@ -36,9 +36,13 @@ the season changed, or cart, food, range, merchandise, or club dollars
 changed. A higher yield does not show that a price change caused more
 revenue.
 
-The year’s revenue, before dividing by golfers, is in Revenue and
-golfers. RevPATR, on that page, divides by the daylight estimate of
-rounds the course could have sold.
+The year’s revenue, before dividing by golfers, is in [3.1 Understanding
+Golf Course
+Revenue](https://jlocke1979.github.io/golf-revenue-management/articles/revenue-and-golfers.md).
+RevPATR, on that page, divides by the daylight estimate of rounds the
+course could have sold. Golfers and cart rentals are in [2.1
+Understanding Golfer
+Activity](https://jlocke1979.github.io/golf-revenue-management/articles/golfers.md).
 
 ## Monthly yield
 
@@ -53,18 +57,18 @@ month_yield <- summarize_golf_rounds(open, by = "year_month", duplicates = "drop
 month_long <- rbind(
   data.frame(
     period = month_yield$period,
-    series = "Green-fee yield",
+    series = "Green fee per round",
     value = month_yield$green_fee_per_played_round
   ),
   data.frame(
     period = month_yield$period,
-    series = "Total facility yield",
+    series = "Facility revenue per round",
     value = month_yield$total_revenue_per_played_round
   )
 )
 month_long$series <- factor(
   month_long$series,
-  levels = c("Green-fee yield", "Total facility yield")
+  levels = c("Green fee per round", "Facility revenue per round")
 )
 own_scale <- month_long
 own_scale$panel <- as.character(own_scale$series)
@@ -73,7 +77,7 @@ shared_scale$panel <- "Both, one scale"
 month_plot <- rbind(own_scale, shared_scale)
 month_plot$panel <- factor(
   month_plot$panel,
-  levels = c("Green-fee yield", "Total facility yield", "Both, one scale")
+  levels = c("Green fee per round", "Facility revenue per round", "Both, one scale")
 )
 ggplot2::ggplot(
   month_plot,
@@ -84,14 +88,14 @@ ggplot2::ggplot(
   ggplot2::facet_wrap(~ panel, ncol = 1, scales = "free_y") +
   ggplot2::scale_y_continuous(labels = scales::label_dollar()) +
   ggplot2::scale_color_manual(values = c(
-    "Green-fee yield" = "#0072B2",
-    "Total facility yield" = "#E69F00"
+    "Green fee per round" = "#0072B2",
+    "Facility revenue per round" = "#E69F00"
   )) +
   ggplot2::labs(
     x = NULL,
     y = "Dollars per played round",
     color = NULL,
-    caption = "Each point is one month, a ratio of sums. The top two panels have their own scale. The bottom panel uses one scale. Green-fee yield is not a posted price."
+    caption = "Each point is one month, a ratio of sums. The top two panels have their own scale. The bottom panel uses one scale. Green fee per round is not a posted price."
   ) +
   ggplot2::theme_minimal(base_size = 12) +
   ggplot2::theme(
@@ -102,8 +106,9 @@ ggplot2::ggplot(
   )
 ```
 
-![Three line charts of monthly yield. Green-fee yield and total facility
-yield each have their own scale, and the bottom panel shows both on one
+![Three line charts of monthly revenue per round. Green fee per round
+and facility revenue per round each have their own scale, and the bottom
+panel shows both on one
 scale.](dollars-per-golfer_files/figure-html/monthly-yield-1.png)
 
 The top panel is green-fee yield and the middle panel is total facility
@@ -151,14 +156,13 @@ the source file. They are not, by themselves, a posted rate.
 The monthly chart and this histogram describe the same seasonal gap in
 two ways. The line follows the ratio of sums from month to month,
 including the change across years. The histogram shows that a typical
-winter day and a typical summer day already sit far apart. [Rate
-fences](https://jlocke1979.github.io/golf-revenue-management/articles/rate-fences.md)
-describes a September 2026 course guide in which season, day, and
-tee-time window are different planning examples, and in which a live
-quote can still move. That guide is later than this extract. The spread
-here could reflect a price structure, a demand-responsive quote, the mix
-of golfers, or something else in the day’s green fees. The shape of the
-histogram is not evidence for any one of those.
+winter day and a typical summer day already sit far apart. [3.4 Rate
+Fences](https://jlocke1979.github.io/golf-revenue-management/articles/rate-fences.md)
+is the September 2026 course guide. That guide is later than this
+extract. The spread here could reflect a price structure, a
+demand-responsive quote, the mix of golfers, or something else in the
+day’s green fees. The shape of the histogram is not evidence for any one
+of those.
 
 ## Weekday yield
 
@@ -182,12 +186,13 @@ plot_revenue(weekday) +
 weekday. Friday sits above
 Sunday.](dollars-per-golfer_files/figure-html/weekday-yield-1.png)
 
-Sunday is the fullest weekday in Capacity and utilization, and its
-green-fee yield is lower than Friday’s. That can be a different mix of
-golfers, a different set of rates, or both. The file has no rate code,
-so the chart does not identify a weekend premium. The line connects the
-seven weekdays so the contrast is easy to see. It is not a sequence of
-dates.
+Sunday is the fullest weekday in [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md),
+and its green-fee yield is lower than Friday’s. That can be a different
+mix of golfers, a different set of rates, or both. The file has no rate
+code, so the chart does not identify a weekend premium. The line
+connects the seven weekdays so the contrast is easy to see. It is not a
+sequence of dates.
 
 ## By category and year
 
@@ -259,4 +264,5 @@ January through April only.
 
 Days with no recorded play are left out of these yields because the
 denominator would be zero. The city file does not say those days were
-closures. Utilization on days with play is in Capacity and utilization.
+closures. Utilization on days with play is in [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md).

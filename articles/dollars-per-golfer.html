@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>5. Yield per round • golfops</title>
+<title>3.2 Yield per Round • golfops</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="5. Yield per round">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="3.2 Yield per Round">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,14 +32,22 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-vignettes" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Vignettes</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes">
-<li><a class="dropdown-item" href="../articles/dobson-ranch.html">1. Capacity and utilization</a></li>
-    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">2. Heatmap: Month and Days</a></li>
-    <li><a class="dropdown-item" href="../articles/demand-forecast.html">3. Forecasting observed demand</a></li>
-    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">4. Revenue and golfers</a></li>
-    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">5. Yield per round</a></li>
-    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">6. Correlation: Daily Rounds Played vs Daily Revenues</a></li>
-    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">7. Weather and playable capacity</a></li>
-    <li><a class="dropdown-item" href="../articles/rate-fences.html">8. Rate fences</a></li>
+<li><a class="dropdown-item" href="../articles/index.html">Articles</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#supply-and-capacity">Supply and Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/dobson-ranch.html">1.1 Course Capacity and Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">1.2 Month and Weekday Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">1.3 Weather and Playable Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#demand-and-forecasting">Demand and Forecasting</a></li>
+    <li><a class="dropdown-item" href="../articles/golfers.html">2.1 Understanding Golfer Activity</a></li>
+    <li><a class="dropdown-item" href="../articles/demand-forecast.html">2.2 Forecasting Observed Rounds</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#revenue-and-pricing">Revenue and Pricing</a></li>
+    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">3.1 Understanding Golf Course Revenue</a></li>
+    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">3.2 Yield per Round</a></li>
+    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">3.3 Revenue and Participation Relationships</a></li>
+    <li><a class="dropdown-item" href="../articles/rate-fences.html">3.4 Rate Fences</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#scenarios-and-simulations">Scenarios and Simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/inventory-valuation.html">4.1 Inventory Valuation and Business Opportunities</a></li>
+    <li><a class="dropdown-item" href="../articles/synthetic-price-elasticity.html">4.2 Synthetic Price Elasticity</a></li>
   </ul>
 </li>
       </ul>
@@ -61,7 +69,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>5. Yield per round</h1>
+      <h1>3.2 Yield per Round</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/jlocke1979/golf-revenue-management/blob/main/vignettes/dollars-per-golfer.Rmd" class="external-link"><code>vignettes/dollars-per-golfer.Rmd</code></a></small>
@@ -71,7 +79,7 @@
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management">golfops</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management/">golfops</a></span><span class="op">)</span></span>
 <span><span class="va">sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dobson_operating_daily.html">dobson_operating_daily</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">open</span> <span class="op">&lt;-</span> <span class="va">sample</span><span class="op">[</span><span class="va">sample</span><span class="op">$</span><span class="va">rounds_played</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span></span>
 <span><span class="va">prices</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/revenue_per_golfer.html">revenue_per_golfer</a></span><span class="op">(</span><span class="va">sample</span><span class="op">)</span></span>
@@ -101,9 +109,9 @@ Yield can move because the mix of golfers changed, a discount changed,
 the season changed, or cart, food, range, merchandise, or club dollars
 changed. A higher yield does not show that a price change caused more
 revenue.</p>
-<p>The year’s revenue, before dividing by golfers, is in Revenue and
-golfers. RevPATR, on that page, divides by the daylight estimate of
-rounds the course could have sold.</p>
+<p>The year’s revenue, before dividing by golfers, is in <a href="revenue-and-golfers.html">3.1 Understanding Golf Course
+Revenue</a>. RevPATR, on that page, divides by the daylight estimate of
+rounds the course could have sold. Golfers and cart rentals are in <a href="golfers.html">2.1 Understanding Golfer Activity</a>.</p>
 <div class="section level2">
 <h2 id="monthly-yield">Monthly yield<a class="anchor" aria-label="anchor" href="#monthly-yield"></a>
 </h2>
@@ -116,18 +124,18 @@ as full years.</p>
 <span><span class="va">month_long</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>    period <span class="op">=</span> <span class="va">month_yield</span><span class="op">$</span><span class="va">period</span>,</span>
-<span>    series <span class="op">=</span> <span class="st">"Green-fee yield"</span>,</span>
+<span>    series <span class="op">=</span> <span class="st">"Green fee per round"</span>,</span>
 <span>    value <span class="op">=</span> <span class="va">month_yield</span><span class="op">$</span><span class="va">green_fee_per_played_round</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>    period <span class="op">=</span> <span class="va">month_yield</span><span class="op">$</span><span class="va">period</span>,</span>
-<span>    series <span class="op">=</span> <span class="st">"Total facility yield"</span>,</span>
+<span>    series <span class="op">=</span> <span class="st">"Facility revenue per round"</span>,</span>
 <span>    value <span class="op">=</span> <span class="va">month_yield</span><span class="op">$</span><span class="va">total_revenue_per_played_round</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">month_long</span><span class="op">$</span><span class="va">series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
 <span>  <span class="va">month_long</span><span class="op">$</span><span class="va">series</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Green-fee yield"</span>, <span class="st">"Total facility yield"</span><span class="op">)</span></span>
+<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Green fee per round"</span>, <span class="st">"Facility revenue per round"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">own_scale</span> <span class="op">&lt;-</span> <span class="va">month_long</span></span>
 <span><span class="va">own_scale</span><span class="op">$</span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">own_scale</span><span class="op">$</span><span class="va">series</span><span class="op">)</span></span>
@@ -136,7 +144,7 @@ as full years.</p>
 <span><span class="va">month_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">own_scale</span>, <span class="va">shared_scale</span><span class="op">)</span></span>
 <span><span class="va">month_plot</span><span class="op">$</span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
 <span>  <span class="va">month_plot</span><span class="op">$</span><span class="va">panel</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Green-fee yield"</span>, <span class="st">"Total facility yield"</span>, <span class="st">"Both, one scale"</span><span class="op">)</span></span>
+<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Green fee per round"</span>, <span class="st">"Facility revenue per round"</span>, <span class="st">"Both, one scale"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span></span>
 <span>  <span class="va">month_plot</span>,</span>
@@ -147,14 +155,14 @@ as full years.</p>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">panel</span>, ncol <span class="op">=</span> <span class="fl">1</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html" class="external-link">label_dollar</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Green-fee yield"</span> <span class="op">=</span> <span class="st">"#0072B2"</span>,</span>
-<span>    <span class="st">"Total facility yield"</span> <span class="op">=</span> <span class="st">"#E69F00"</span></span>
+<span>    <span class="st">"Green fee per round"</span> <span class="op">=</span> <span class="st">"#0072B2"</span>,</span>
+<span>    <span class="st">"Facility revenue per round"</span> <span class="op">=</span> <span class="st">"#E69F00"</span></span>
 <span>  <span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Dollars per played round"</span>,</span>
 <span>    color <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    caption <span class="op">=</span> <span class="st">"Each point is one month, a ratio of sums. The top two panels have their own scale. The bottom panel uses one scale. Green-fee yield is not a posted price."</span></span>
+<span>    caption <span class="op">=</span> <span class="st">"Each point is one month, a ratio of sums. The top two panels have their own scale. The bottom panel uses one scale. Green fee per round is not a posted price."</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
@@ -163,7 +171,7 @@ as full years.</p>
 <span>    plot.caption <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">8</span>, hjust <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span>,</span>
 <span>    strip.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="dollars-per-golfer_files/figure-html/monthly-yield-1.png" class="r-plt" alt="Three line charts of monthly yield. Green-fee yield and total facility yield each have their own scale, and the bottom panel shows both on one scale." width="768"></p>
+<p><img src="dollars-per-golfer_files/figure-html/monthly-yield-1.png" class="r-plt" alt="Three line charts of monthly revenue per round. Green fee per round and facility revenue per round each have their own scale, and the bottom panel shows both on one scale." width="768"></p>
 <p>The top panel is green-fee yield and the middle panel is total
 facility yield, each on its own scale. The bottom panel puts the same
 two lines on one scale. The lines repeat a high winter and a low summer,
@@ -201,13 +209,11 @@ They are not, by themselves, a posted rate.</p>
 <p>The monthly chart and this histogram describe the same seasonal gap
 in two ways. The line follows the ratio of sums from month to month,
 including the change across years. The histogram shows that a typical
-winter day and a typical summer day already sit far apart. <a href="rate-fences.html">Rate fences</a> describes a September 2026
-course guide in which season, day, and tee-time window are different
-planning examples, and in which a live quote can still move. That guide
-is later than this extract. The spread here could reflect a price
-structure, a demand-responsive quote, the mix of golfers, or something
-else in the day’s green fees. The shape of the histogram is not evidence
-for any one of those.</p>
+winter day and a typical summer day already sit far apart. <a href="rate-fences.html">3.4 Rate Fences</a> is the September 2026 course
+guide. That guide is later than this extract. The spread here could
+reflect a price structure, a demand-responsive quote, the mix of
+golfers, or something else in the day’s green fees. The shape of the
+histogram is not evidence for any one of those.</p>
 </div>
 <div class="section level2">
 <h2 id="weekday-yield">Weekday yield<a class="anchor" aria-label="anchor" href="#weekday-yield"></a>
@@ -225,12 +231,12 @@ Sunday.</p>
 <span><span class="co">#&gt; `geom_line()`: Each group consists of only one observation.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Do you need to adjust the <span style="color: #00BB00;">group</span> aesthetic?</span></span></code></pre></div>
 <p><img src="dollars-per-golfer_files/figure-html/weekday-yield-1.png" class="r-plt" alt="Green-fee yield and total facility revenue per played round by weekday. Friday sits above Sunday." width="691.2"></p>
-<p>Sunday is the fullest weekday in Capacity and utilization, and its
-green-fee yield is lower than Friday’s. That can be a different mix of
-golfers, a different set of rates, or both. The file has no rate code,
-so the chart does not identify a weekend premium. The line connects the
-seven weekdays so the contrast is easy to see. It is not a sequence of
-dates.</p>
+<p>Sunday is the fullest weekday in <a href="dobson-ranch.html">1.1
+Course Capacity and Utilization</a>, and its green-fee yield is lower
+than Friday’s. That can be a different mix of golfers, a different set
+of rates, or both. The file has no rate code, so the chart does not
+identify a weekend premium. The line connects the seven weekdays so the
+contrast is easy to see. It is not a sequence of dates.</p>
 </div>
 <div class="section level2">
 <h2 id="by-category-and-year">By category and year<a class="anchor" aria-label="anchor" href="#by-category-and-year"></a>
@@ -356,8 +362,7 @@ from 2022 through 2024 and then levels off. The 2026 shares describe
 January through April only.</p>
 <p>Days with no recorded play are left out of these yields because the
 denominator would be zero. The city file does not say those days were
-closures. Utilization on days with play is in Capacity and
-utilization.</p>
+closures. Utilization on days with play is in <a href="dobson-ranch.html">1.1 Course Capacity and Utilization</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

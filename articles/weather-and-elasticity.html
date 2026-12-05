@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>7. Weather and playable capacity • golfops</title>
+<title>1.3 Weather and Playable Capacity • golfops</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="7. Weather and playable capacity">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="1.3 Weather and Playable Capacity">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,14 +32,22 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-vignettes" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Vignettes</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes">
-<li><a class="dropdown-item" href="../articles/dobson-ranch.html">1. Capacity and utilization</a></li>
-    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">2. Heatmap: Month and Days</a></li>
-    <li><a class="dropdown-item" href="../articles/demand-forecast.html">3. Forecasting observed demand</a></li>
-    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">4. Revenue and golfers</a></li>
-    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">5. Yield per round</a></li>
-    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">6. Correlation: Daily Rounds Played vs Daily Revenues</a></li>
-    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">7. Weather and playable capacity</a></li>
-    <li><a class="dropdown-item" href="../articles/rate-fences.html">8. Rate fences</a></li>
+<li><a class="dropdown-item" href="../articles/index.html">Articles</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#supply-and-capacity">Supply and Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/dobson-ranch.html">1.1 Course Capacity and Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">1.2 Month and Weekday Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">1.3 Weather and Playable Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#demand-and-forecasting">Demand and Forecasting</a></li>
+    <li><a class="dropdown-item" href="../articles/golfers.html">2.1 Understanding Golfer Activity</a></li>
+    <li><a class="dropdown-item" href="../articles/demand-forecast.html">2.2 Forecasting Observed Rounds</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#revenue-and-pricing">Revenue and Pricing</a></li>
+    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">3.1 Understanding Golf Course Revenue</a></li>
+    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">3.2 Yield per Round</a></li>
+    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">3.3 Revenue and Participation Relationships</a></li>
+    <li><a class="dropdown-item" href="../articles/rate-fences.html">3.4 Rate Fences</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#scenarios-and-simulations">Scenarios and Simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/inventory-valuation.html">4.1 Inventory Valuation and Business Opportunities</a></li>
+    <li><a class="dropdown-item" href="../articles/synthetic-price-elasticity.html">4.2 Synthetic Price Elasticity</a></li>
   </ul>
 </li>
       </ul>
@@ -61,7 +69,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>7. Weather and playable capacity</h1>
+      <h1>1.3 Weather and Playable Capacity</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/jlocke1979/golf-revenue-management/blob/main/vignettes/weather-and-elasticity.Rmd" class="external-link"><code>vignettes/weather-and-elasticity.Rmd</code></a></small>
@@ -71,16 +79,13 @@
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management">golfops</a></span><span class="op">)</span></span></code></pre></div>
-<p>The capacity vignette compares Dobson Ranch rounds with the city’s
-daylight estimate. This page leaves that estimate in place and joins
-historical weather to the same days. The weather charts are associations
-in the observed file. A later section uses synthetic rows to show what a
-log-log price coefficient does and does not identify. Those rows are not
-Dobson Ranch.</p>
-<p><code><a href="../reference/simulate_price_volume.html">simulate_price_volume()</a></code> still applies a volume change
-typed in by the user. The forecast still predicts observed rounds from
-weekday and month. Neither function is a price elasticity.</p>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jlocke1979.github.io/golf-revenue-management/">golfops</a></span><span class="op">)</span></span></code></pre></div>
+<p><a href="dobson-ranch.html">1.1 Course Capacity and Utilization</a>
+compares Dobson Ranch rounds with the city’s daylight estimate. This
+page leaves that estimate in place and joins historical weather to the
+same days. The weather charts are associations in the observed file. The
+synthetic log-log checks are in <a href="synthetic-price-elasticity.html">4.2 Synthetic Price
+Elasticity</a>.</p>
 <div class="section level2">
 <h2 id="weather-on-the-operating-dates">Weather on the operating dates<a class="anchor" aria-label="anchor" href="#weather-on-the-operating-dates"></a>
 </h2>
@@ -372,226 +377,6 @@ stay missing. The label is <code>weather_assumption</code>, not
 <p>Days the local gauge missed stay missing under that scenario. They
 are not filled with the airport total unless the caller names
 <code>precip_mm_airport</code>. High temperature is not a threshold.</p>
-</div>
-<div class="section level2">
-<h2 id="synthetic-price-elasticity">Synthetic price elasticity<a class="anchor" aria-label="anchor" href="#synthetic-price-elasticity"></a>
-</h2>
-<p>The weather sections above use the Dobson operating days and the
-bundled GHCND extract. Everything from here through the end of the page
-is generated. The samples are not Dobson Ranch, not the weather file,
-and not a posted Dobson rate. A coefficient in this section is a check
-of the estimator against a known equation. It is not an estimate for the
-course.</p>
-<div class="section level3">
-<h3 id="a-log-log-coefficient-is-an-association">A log-log coefficient is an association<a class="anchor" aria-label="anchor" href="#a-log-log-coefficient-is-an-association"></a>
-</h3>
-<p>Enz and Canina (2016) regress log rounds on log average daily price,
-course characteristics, minimum temperature, precipitation, location
-indicators, and a year fixed effect. Their standard errors are clustered
-by course. The equation is on page 8 of the Cornell working paper, <a href="https://hdl.handle.net/1813/72428" class="external-link uri">https://hdl.handle.net/1813/72428</a>. The transaction file
-is not public. The fits below are synthetic samples with a known
-data-generating process. They do not re-estimate the published
-coefficients.</p>
-<p><code><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity()</a></code> uses <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code>. The
-printed standard error is the ordinary least-squares standard error. It
-is not a clustered standard error. Rows with a missing, zero, or
-negative rounds or price value are dropped because a logarithm is
-defined only for positive numbers. The fit reports how many rows that
-removes.</p>
-<p>Dobson realized green-fee yield is an average of revenue received. It
-is not a posted price, and it mixes whoever played that day. This
-vignette does not regress Dobson rounds on that yield.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">coef_row</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">label</span>, <span class="va">fit</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>    fit <span class="op">=</span> <span class="va">label</span>,</span>
-<span>    elasticity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">elasticity</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    ols_se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">std_error</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    conf_low <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">conf_low</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    conf_high <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">conf_high</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    n_used <span class="op">=</span> <span class="va">fit</span><span class="op">$</span><span class="va">n_used</span>,</span>
-<span>    pct_excluded <span class="op">=</span> <span class="va">fit</span><span class="op">$</span><span class="va">pct_excluded</span>,</span>
-<span>    stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="the-equation-that-generated-the-rows">The equation that generated the rows<a class="anchor" aria-label="anchor" href="#the-equation-that-generated-the-rows"></a>
-</h3>
-<p>Price in this sample is independent of the demand shock. The
-structural elasticity is -0.8. Weekend, temperature, and precipitation
-enter the rounds equation and the fitted equation.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">correct</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_elasticity_sample.html">simulate_elasticity_sample</a></span><span class="op">(</span></span>
-<span>  <span class="st">"correct_specification"</span>,</span>
-<span>  n_days <span class="op">=</span> <span class="fl">400</span>,</span>
-<span>  elasticity <span class="op">=</span> <span class="op">-</span><span class="fl">0.8</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">457</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">correct</span>, <span class="st">"dgp"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "log(price) = 3.2 + 0.25 * weekend + 0.15 * z, with z standard normal and independent of the demand shock."      </span></span>
-<span><span class="co">#&gt; [2] "log(rounds) = 5.5 + elasticity * log(price) + 0.30 * weekend - 0.02 * (temp_min_c - 16) - 0.05 * precip_mm + e."</span></span>
-<span><span class="co">#&gt; [3] "e is normal with mean 0 and standard deviation 0.06."</span></span>
-<span><span class="va">correct_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">correct</span>,</span>
-<span>  rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"weekend"</span>, <span class="st">"temp_min_c"</span>, <span class="st">"precip_mm"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">coef_row</span><span class="op">(</span><span class="st">"correct specification"</span>, <span class="va">correct_fit</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                     fit elasticity ols_se conf_low conf_high n_used</span></span>
-<span><span class="co">#&gt; 1 correct specification     -0.779   0.02   -0.817     -0.74    400</span></span>
-<span><span class="co">#&gt;   pct_excluded</span></span>
-<span><span class="co">#&gt; 1            0</span></span></code></pre></div>
-<p>The estimate is close to -0.8 because the sample was built from that
-equation. That is a check of the estimator. It is not evidence about
-Dobson Ranch.</p>
-</div>
-<div class="section level3">
-<h3 id="price-set-in-anticipation-of-demand">Price set in anticipation of demand<a class="anchor" aria-label="anchor" href="#price-set-in-anticipation-of-demand"></a>
-</h3>
-<p>In the next sample the course posts a higher price when it expects
-more play. Weekend and temperature are part of that expectation, and so
-is a shock that is not returned as a column. The structural elasticity
-is still -0.8.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">endogenous</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_elasticity_sample.html">simulate_elasticity_sample</a></span><span class="op">(</span><span class="st">"endogenous_price"</span>, elasticity <span class="op">=</span> <span class="op">-</span><span class="fl">0.8</span>, seed <span class="op">=</span> <span class="fl">457</span><span class="op">)</span></span>
-<span><span class="va">naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span><span class="va">endogenous</span>, <span class="st">"rounds"</span>, <span class="st">"price"</span><span class="op">)</span></span>
-<span><span class="va">controlled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">endogenous</span>,</span>
-<span>  <span class="st">"rounds"</span>,</span>
-<span>  <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"weekend"</span>, <span class="st">"temp_min_c"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
-<span>  <span class="fu">coef_row</span><span class="op">(</span><span class="st">"naive log-log"</span>, <span class="va">naive</span><span class="op">)</span>,</span>
-<span>  <span class="fu">coef_row</span><span class="op">(</span><span class="st">"weekend and temperature"</span>, <span class="va">controlled</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;                       fit elasticity ols_se conf_low conf_high n_used</span></span>
-<span><span class="co">#&gt; 1           naive log-log      0.042  0.034   -0.025     0.108    400</span></span>
-<span><span class="co">#&gt; 2 weekend and temperature     -0.300  0.060   -0.418    -0.182    400</span></span>
-<span><span class="co">#&gt;   pct_excluded</span></span>
-<span><span class="co">#&gt; 1            0</span></span>
-<span><span class="co">#&gt; 2            0</span></span></code></pre></div>
-<p>The naive coefficient sits near zero. Weekend and temperature move it
-toward the structural value of -0.8 and leave it well short of that
-value, because the unobserved piece of anticipated demand is still in
-the price and in the residual. The controls do not establish a causal
-elasticity, and they do not justify a price change.</p>
-</div>
-<div class="section level3">
-<h3 id="customer-mix-with-constant-segment-prices">Customer mix with constant segment prices<a class="anchor" aria-label="anchor" href="#customer-mix-with-constant-segment-prices"></a>
-</h3>
-<p>Residents pay 28 and visitors pay 75 on every date. Segment rounds do
-not depend on a price term. Visitors are a larger share of play in
-winter, so the round-weighted average price and the total rounds can
-rise together.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">constant_mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_elasticity_sample.html">simulate_elasticity_sample</a></span><span class="op">(</span><span class="st">"segment_mix"</span>, seed <span class="op">=</span> <span class="fl">457</span><span class="op">)</span></span>
-<span><span class="va">constant_daily</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aggregate_segment_rounds.html">aggregate_segment_rounds</a></span><span class="op">(</span><span class="va">constant_mix</span><span class="op">)</span></span>
-<span><span class="va">mix_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">constant_daily</span>,</span>
-<span>  rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="st">"weekend"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">coef_row</span><span class="op">(</span><span class="st">"aggregate average price"</span>, <span class="va">mix_fit</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                       fit elasticity ols_se conf_low conf_high n_used</span></span>
-<span><span class="co">#&gt; 1 aggregate average price      1.048  0.014     1.02     1.075    400</span></span>
-<span><span class="co">#&gt;   pct_excluded</span></span>
-<span><span class="co">#&gt; 1            0</span></span>
-<span><span class="va">resident_message</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>    <span class="va">constant_mix</span><span class="op">[</span><span class="va">constant_mix</span><span class="op">$</span><span class="va">segment</span> <span class="op">==</span> <span class="st">"resident"</span>, <span class="op">]</span>,</span>
-<span>    rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>    price <span class="op">=</span> <span class="st">"price"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">conditionMessage</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">resident_message</span></span>
-<span><span class="co">#&gt; [1] "Price does not vary in the rows that remain, so the price coefficient is not identified."</span></span></code></pre></div>
-<p>The aggregate coefficient is positive. Inside the resident rows the
-price does not vary, so the segment fit is refused. The positive number
-is the winter mix. It is not a demand curve that slopes up.</p>
-</div>
-<div class="section level3">
-<h3 id="the-same-mix-with-a-known-negative-segment-slope">The same mix, with a known negative segment slope<a class="anchor" aria-label="anchor" href="#the-same-mix-with-a-known-negative-segment-slope"></a>
-</h3>
-<p>Each segment now has modest price noise that is independent of the
-demand shock, and both segments are generated with elasticity -0.8. The
-winter shift in visitor share remains. The aggregate price is still the
-round-weighted average.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">varied</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_elasticity_sample.html">simulate_elasticity_sample</a></span><span class="op">(</span></span>
-<span>  <span class="st">"segment_mix_price_variation"</span>,</span>
-<span>  elasticity <span class="op">=</span> <span class="op">-</span><span class="fl">0.8</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">457</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">resident_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">varied</span><span class="op">[</span><span class="va">varied</span><span class="op">$</span><span class="va">segment</span> <span class="op">==</span> <span class="st">"resident"</span>, <span class="op">]</span>,</span>
-<span>  rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"weekend"</span>, <span class="st">"visitor_index"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">visitor_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">varied</span><span class="op">[</span><span class="va">varied</span><span class="op">$</span><span class="va">segment</span> <span class="op">==</span> <span class="st">"visitor"</span>, <span class="op">]</span>,</span>
-<span>  rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"weekend"</span>, <span class="st">"visitor_index"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">varied_daily</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aggregate_segment_rounds.html">aggregate_segment_rounds</a></span><span class="op">(</span><span class="va">varied</span><span class="op">)</span></span>
-<span><span class="va">aggregate_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_price_elasticity.html">estimate_price_elasticity</a></span><span class="op">(</span></span>
-<span>  <span class="va">varied_daily</span>,</span>
-<span>  rounds <span class="op">=</span> <span class="st">"rounds"</span>,</span>
-<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
-<span>  controls <span class="op">=</span> <span class="st">"weekend"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
-<span>  <span class="fu">coef_row</span><span class="op">(</span><span class="st">"resident rows"</span>, <span class="va">resident_fit</span><span class="op">)</span>,</span>
-<span>  <span class="fu">coef_row</span><span class="op">(</span><span class="st">"visitor rows"</span>, <span class="va">visitor_fit</span><span class="op">)</span>,</span>
-<span>  <span class="fu">coef_row</span><span class="op">(</span><span class="st">"aggregate average price"</span>, <span class="va">aggregate_fit</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;                       fit elasticity ols_se conf_low conf_high n_used</span></span>
-<span><span class="co">#&gt; 1           resident rows     -0.814  0.017   -0.848    -0.781    400</span></span>
-<span><span class="co">#&gt; 2            visitor rows     -0.814  0.018   -0.849    -0.778    400</span></span>
-<span><span class="co">#&gt; 3 aggregate average price      0.620  0.045    0.532     0.709    400</span></span>
-<span><span class="co">#&gt;   pct_excluded</span></span>
-<span><span class="co">#&gt; 1            0</span></span>
-<span><span class="co">#&gt; 2            0</span></span>
-<span><span class="co">#&gt; 3            0</span></span></code></pre></div>
-<p>The segment fits stay near -0.8. The aggregate fit does not. A daily
-operating extract that contains only total rounds and an average price
-is the third row, not the first two. Putting that aggregate coefficient
-into <code><a href="../reference/simulate_price_volume.html">simulate_price_volume()</a></code> would treat a composition
-pattern as a volume response. The simulator does not take an elasticity
-object. The volume change remains an assumption the user types in.</p>
-<p><code>visitor_index</code> is available here because the sample was
-simulated by segment. A file of daily totals does not reveal it. Adding
-it to the aggregate regression would use a column the operating extract
-does not have, and it would still be a statistical control rather than a
-proof of causation.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="what-this-does-not-settle">What this does not settle<a class="anchor" aria-label="anchor" href="#what-this-does-not-settle"></a>
-</h2>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">correct_fit</span><span class="op">$</span><span class="va">limitations</span></span>
-<span><span class="co">#&gt; [1] "This is a methodological analogue of Enz and Canina (2016), working paper page 8. It does not re-estimate their published coefficients. Their transaction data are not public."                                                                     </span></span>
-<span><span class="co">#&gt; [2] "The published equation uses log rounds, log average daily price, course characteristics, minimum temperature in degrees Fahrenheit, precipitation in inches, location indicators, and a year fixed effect."                                         </span></span>
-<span><span class="co">#&gt; [3] "The standard error and confidence interval are ordinary least-squares statistics from lm(). They are not standard errors clustered by course."                                                                                                      </span></span>
-<span><span class="co">#&gt; [4] "A column in group is a fixed effect. It does not cluster the standard errors. Course characteristics, weather, location, and year are included only when those columns are named."                                                                  </span></span>
-<span><span class="co">#&gt; [5] "Rows with missing, zero, or negative rounds or prices are excluded because a logarithm is defined for positive numbers. The excluded share can change the sample when the omitted rows are closures or missing prices."                             </span></span>
-<span><span class="co">#&gt; [6] "The coefficient is the association in the rows that remain under this specification. It is not a causal price elasticity. It is not a recommendation to change a posted price. A positive coefficient is not evidence that demand rises with price."</span></span>
-<span><span class="co">#&gt; [7] "Rounds played can be censored at capacity. This fit does not correct for that."                                                                                                                                                                     </span></span>
-<span><span class="co">#&gt; [8] "An average of prices paid is not a posted rack rate. A shift in customer mix can move that average and total rounds together."                                                                                                                      </span></span>
-<span><span class="co">#&gt; [9] "A synthetic sample can recover a known coefficient when the data are generated from the fitted equation. That check is not a description of Dobson Ranch. Dobson realized green-fee yield is not a posted price."</span></span></code></pre></div>
-<p>Rounds observed at a full tee sheet are below the rounds that would
-have been demanded. These fits do not correct for that censoring. One
-synthetic course, or two customer segments on that course, is not the
-80-course panel in the working paper. A positive coefficient, including
-the positive signs the working paper reports for parts of its own
-sample, is not a recommendation to raise a Dobson Ranch price.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

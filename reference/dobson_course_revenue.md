@@ -1,4 +1,4 @@
-# Dobson revenue categories in the course-revenue shape
+# Dobson revenue categories in the course-revenue shape (Dobson)
 
 The city publishes cart, club, food and beverage, merchandise, range,
 and green fees as separate columns, and complete rows sum to total

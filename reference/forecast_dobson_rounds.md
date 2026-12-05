@@ -1,8 +1,10 @@
-# Compare Dobson Ranch round forecasts on a chronological holdout
+# Compare Dobson Ranch round forecasts on a chronological holdout (Dobson)
 
 The seasonal baseline is the training mean for the same weekday and
 month. The demand model is a linear regression of observed rounds on
-weekday and month. The default holdout is calendar year 2025.
+weekday and month. The default holdout is calendar year 2025. Scores on
+that holdout use the recorded 2025 rounds, so they are retrospective.
+They were not available during 2025.
 
 ## Usage
 
@@ -34,11 +36,16 @@ forecast_dobson_rounds(
 
 A `golfops_forecast` list.
 
+## Details
+
+Applicability: Dobson Ranch. The scored outcome is recorded rounds, not
+latent demand.
+
 ## Examples
 
 ``` r
 forecast_dobson_rounds()
-#> Demand forecast for dobson_ranch_daily_rounds
+#> Forecast of observed rounds for dobson_ranch_daily_rounds
 #> Holdout starts 2025-01-01. Training rows: 1279. Rows used in the fit: 1234.
 #> 
 #> # A tibble: 4 × 6

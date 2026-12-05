@@ -1,4 +1,4 @@
-# 6. Correlation: Daily Rounds Played vs Daily Revenues
+# 3.3 Revenue and Participation Relationships
 
 ``` r
 
@@ -21,12 +21,25 @@ revenue_correlation <- function(block) {
 }
 ```
 
-Each number is the correlation of golfers with that day’s recorded
-revenue, on days with at least one golfer. The charts below are the same
-days. Each point is one day. The horizontal axis is golfers, and the
-line is a straight fit to that year’s days. These are associations. They
-are not evidence that an extra golfer causes the extra spending, and
-they are not a price.
+Correlations describe how two variables move together, or do not. The
+table is the correlation of daily rounds with each revenue amount, on
+days with at least one golfer. The scatterplots are those same days.
+Daily rounds are on the horizontal axis, labeled Golfers, and revenue is
+on the vertical axis. More golfers tend to come with more revenue, but
+not always. A day can have a lower realized yield. That can happen when
+a lighter day is priced down, and it can also happen when the mix of
+golfers changes. Weekends, for example, may draw more non-resident
+rounds at the full rate, while weekdays draw more residents on a loyalty
+discount. The extract does not record that mix, so the charts only show
+that a relationship exists. Do not confuse correlation with causation.
+It is tempting to measure price elasticity from an aggregate or average
+price. The customer mix can change underneath that average, and the fit
+can come out positive, as if a higher price had raised demand. A higher
+price rarely does. Enz and Canina (2016) report positive signs for parts
+of their sample. A changing mix is one way an aggregate regression
+produces that sign. [Price Elasticity
+Simulations](https://jlocke1979.github.io/golf-revenue-management/articles/synthetic-price-elasticity.md)
+shows the point on generated samples.
 
 |                   | 2021\* | 2022 | 2023 | 2024 | 2025 | 2026\* |
 |:------------------|-------:|-----:|-----:|-----:|-----:|-------:|
@@ -108,4 +121,5 @@ in the
 extract.](correlations-and-relationships_files/figure-html/year-2026-1.png)
 
 Which weekdays and months fill the daylight estimate, on days with play,
-is in Capacity and utilization.
+is in [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md).

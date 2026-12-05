@@ -1,4 +1,4 @@
-# 3. Forecasting observed demand
+# 2.2 Forecasting Observed Rounds
 
 ``` r
 
@@ -7,17 +7,18 @@ library(golfops)
 
 ## Dobson Ranch
 
-The series is the same operating sample as the Capacity and utilization
-vignette: daily rows from 2021-07-01, without the isolated 2004-12-10
-row and without a second copy of 2022-04-24. Zero-round days stay out of
-the fit because the scored question is play on days with recorded
-rounds. The city file does not say the course was closed, and this
-series does not mark those days closed. A fitted value on one of those
-dates is the calendar’s usual count. It is not evidence that the course
-was open, and it is not evidence that the course was closed. The weekday
-and month utilization table is in that vignette. The daylight estimate
-is stored as capacity and is not turned into unmet demand. Training is
-through 2024-12-31. The scored holdout is calendar 2025. Partial 2026 is
+The series is the same operating sample as [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md):
+daily rows from 2021-07-01, without the isolated 2004-12-10 row and
+without a second copy of 2022-04-24. Zero-round days stay out of the fit
+because the scored question is play on days with recorded rounds. The
+city file does not say the course was closed, and this series does not
+mark those days closed. A fitted value on one of those dates is the
+calendar’s usual count. It is not evidence that the course was open, and
+it is not evidence that the course was closed. The weekday and month
+utilization table is in that vignette. The daylight estimate is stored
+as capacity and is not turned into unmet demand. Training is through
+2024-12-31. The scored holdout is calendar 2025. Partial 2026 is
 excluded from the score.
 
 ``` r
@@ -109,5 +110,6 @@ week$estimates[
 ```
 
 The participation spike on 2025-04-28 and the month-end range-revenue
-extremes are reviewed in the Dobson Ranch vignette. They are not given
-an event explanation here.
+extremes are reviewed in [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md).
+They are not given an event explanation here.

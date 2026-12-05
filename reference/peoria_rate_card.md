@@ -1,4 +1,4 @@
-# Posted prices from the Peoria rate sheet
+# Posted prices from the Peoria rate sheet (Peoria)
 
 Ten products from the Peoria weekday and weekend price sheet, version 2.
 The sheet is transcribed here. The original file is not bundled, and

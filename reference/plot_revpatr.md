@@ -20,3 +20,8 @@ plot_revpatr(data)
 ## Value
 
 A ggplot object.
+
+## Details
+
+Applicability: the same daylight denominator. This is not tee-sheet
+RevPATR. Dobson Ranch has no tee sheet in this package.

@@ -1,4 +1,4 @@
-# 4. Revenue and golfers
+# 3.1 Understanding Golf Course Revenue
 
 ``` r
 
@@ -6,32 +6,8 @@ library(golfops)
 sample <- dobson_operating_daily()
 ```
 
-## Golfers
-
-A round in the city file is one golfer who played the course. Someone
-who only used the range is not in that count. Range sales are recorded
-in dollars. The file has no count of range customers.
-
-``` r
-
-plot_annual_golfers(sample)
-```
-
-![Line chart of golfers by year, 2021 through 2026. 2021 and 2026 are
-marked as half
-years.](revenue-and-golfers_files/figure-html/annual-golfers-1.png)
-
-Cart rentals are a count of carts, not a count of golfers. The 2025 drop
-is fewer recorded rentals, not fewer rounds.
-
-``` r
-
-plot_annual_carts(sample)
-```
-
-![Line chart of cart rentals by year, 2021 through 2026. 2021 and 2026
-are marked as half
-years.](revenue-and-golfers_files/figure-html/annual-carts-1.png)
+Golfers and cart rentals are in [2.1 Understanding Golfer
+Activity](https://jlocke1979.github.io/golf-revenue-management/articles/golfers.md).
 
 ## Annual revenue
 
@@ -116,6 +92,9 @@ for Dobson Ranch either. The course’s restaurant and shop are run by a
 concessionaire. The daily open-data file is the source for these
 categories.
 
-How those daily amounts move with the number of golfers is in
-Correlations and relationships. Which weekdays and months fill the
-daylight estimate, on days with play, is in Capacity and utilization.
+How those daily amounts move with the number of golfers is in [3.3
+Revenue and Participation
+Relationships](https://jlocke1979.github.io/golf-revenue-management/articles/correlations-and-relationships.md).
+Which weekdays and months fill the daylight estimate, on days with play,
+is in [1.1 Course Capacity and
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.md).

@@ -6,10 +6,13 @@
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/demand-forecast.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/dobson-ranch.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/dollars-per-golfer.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/golfers.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/index.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/inventory-valuation.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/operational-opportunities.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/rate-fences.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/revenue-and-golfers.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/synthetic-price-elasticity.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/articles/weather-and-elasticity.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/authors.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/index.html</loc></url>
@@ -55,6 +58,8 @@
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_capacity_demand.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_daylight_share.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_forecast.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_monthly_carts.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_monthly_golfers.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_participation.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_revenue.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/plot_revenue_by_golfers.html</loc></url>
@@ -78,5 +83,6 @@
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/synthetic_tournament_tickets.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/tournament_breakeven.html</loc></url>
 <url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/utilization_calendar.html</loc></url>
+<url><loc>https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.html</loc></url>
 </urlset>
 

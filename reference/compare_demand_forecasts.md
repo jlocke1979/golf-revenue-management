@@ -3,7 +3,8 @@
 The split is chronological. Both forecasts are fit on the training
 period only. Scores are reported for every test row and, when some test
 rows were kept out of the fit, for the test rows that were eligible for
-fitting.
+fitting. Holdout scores compare predictions with outcomes already in the
+table, so a holdout that includes those dates is retrospective.
 
 ## Usage
 
@@ -39,3 +40,8 @@ compare_demand_forecasts(
 ## Value
 
 A `golfops_forecast` list.
+
+## Details
+
+Applicability: any `golfops_demand` table. The outcome is the observed
+count stored there, not latent demand.

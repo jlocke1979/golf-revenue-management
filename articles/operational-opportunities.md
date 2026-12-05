@@ -1,10 +1,8 @@
-# 2. Heatmap: Month and Days
+# 1.2 Month and Weekday Utilization
 
-This chapter compares season and weekday on the open days, then records
-two receipt changes. It recommends no rate. It has no forecast, no price
-elasticity, and no revenue estimate. The weather vignette joins
-historical weather to these days. Its elasticity section is a separate
-synthetic exercise and leaves these figures unchanged.
+This chapter compares season and weekday on the open days. The first
+heatmap is a condensed executive summary. The second heatmap is more
+granular, and it is the better view for unusual pockets and spikes.
 
 Utilization is golfers divided by the city’s daylight estimate. The city
 sets that estimate from sunrise to sunset. Golfers per day is the count
@@ -18,7 +16,7 @@ sum of the daylight estimates, the same ratio as the capacity tables.
 Days with no recorded play are omitted. The October zero-round stretches
 are in that omission. The city file does not say the course was closed.
 
-## Heatmap: Month and Days
+## Capacity utilization by month and weekday
 
 ![Heatmap of daylight utilization for each month and weekday. Color
 steps by five percentage points. Summer weekdays are lighter. February
@@ -40,11 +38,11 @@ column. Columns run Monday through Sunday. 2021 starts in July and 2026
 ends in April. Green is below the median played day and purple is above
 it.](operational-opportunities_files/figure-html/utilization-by-day-1.png)
 
-Each panel is one year, with Monday through Sunday across the columns.
+Each panel is one year, with columns labeled M, Tu, W, Th, F, Sa, Su.
 This is the daily calendar that sat in the right-hand column of the
-capacity figure. Green is below the median played day, purple is above
-it, and red is above 100 percent. A zero-round day of unknown status is
-off that scale.
+capacity figure. Green is below the median played day and purple is
+above it, including days above 100 percent. White is that median. A
+zero-round day of unknown status is off that scale.
 
 ## What the comparison shows
 

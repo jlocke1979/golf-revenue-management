@@ -80,6 +80,10 @@ which rules were applied.
 
 ## Details
 
+Applicability: general, for any table with a date and a capacity column.
+A precipitation or wind cutoff is a scenario you state. It is not a
+closure detected from Dobson operations.
+
 The primary adjustments are a confirmed closure, a stated unavailable
 fraction, or stated unavailable hours. Hours reduce theoretical capacity
 in proportion to daylight hours. Those hours come from the table. They

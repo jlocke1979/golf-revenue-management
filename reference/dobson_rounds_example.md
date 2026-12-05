@@ -1,6 +1,6 @@
-# Path to the bundled Dobson Ranch example extract
+# Path to the bundled Dobson Ranch example extract (Dobson)
 
-Path to the bundled Dobson Ranch example extract
+Path to the bundled Dobson Ranch example extract (Dobson)
 
 ## Usage
 

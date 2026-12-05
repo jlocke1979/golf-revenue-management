@@ -1,4 +1,4 @@
-# 1. Capacity and utilization
+# 1.1 Course Capacity and Utilization
 
 ``` r
 
@@ -45,8 +45,9 @@ to October 6–16 in 2025, starting one day earlier each year. The city
 file does not say the course was closed. Those days stay out of the
 utilization line, and `rounds_possible` is not reduced. The other
 zero-round day is 2022-11-12. Nobody played, so that day is left off the
-utilization line too. The daily calendar for these years is in Heatmap:
-Month and Days.
+utilization line too. The month-and-weekday chart for these years is in
+[1.2 Month and Weekday
+Utilization](https://jlocke1979.github.io/golf-revenue-management/articles/operational-opportunities.md).
 
 ## Golfers
 

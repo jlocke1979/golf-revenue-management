@@ -71,4 +71,12 @@ margin are all supplied. Descriptive revenue ratios are not used as
 incremental-spend multipliers.
 
 The result is an economic baseline for the supplied inputs. It is not a
-recommended entry fee or a market quote.
+recommended entry fee or a market quote. A short worked example is in
+the inventory-valuation vignette. This function prices a block of dates
+already played.
+[`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md)
+prices unused daylight rounds. Neither one estimates how many rounds the
+other would displace.
+
+Applicability: daily `golfops_rounds` rows that contain every event
+date.

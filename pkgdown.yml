@@ -6,11 +6,14 @@ articles:
   demand-forecast: demand-forecast.html
   dobson-ranch: dobson-ranch.html
   dollars-per-golfer: dollars-per-golfer.html
+  golfers: golfers.html
+  inventory-valuation: inventory-valuation.html
   operational-opportunities: operational-opportunities.html
   rate-fences: rate-fences.html
   revenue-and-golfers: revenue-and-golfers.html
+  synthetic-price-elasticity: synthetic-price-elasticity.html
   weather-and-elasticity: weather-and-elasticity.html
-last_built: 2026-11-23T20:45Z
+last_built: 2026-12-05T19:02Z
 urls:
   reference: https://jlocke1979.github.io/golf-revenue-management/reference
   article: https://jlocke1979.github.io/golf-revenue-management/articles

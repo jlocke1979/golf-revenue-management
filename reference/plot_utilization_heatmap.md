@@ -1,10 +1,9 @@
 # Calendar heatmap of utilization against resolved capacity
 
-Each panel is a year. Fill is ColorBrewer's colorblind-safe PRGn
-palette, reversed so green is below the median played day and purple is
-above it. The light color is that median. Red is above 100 percent.
-Missing dates, confirmed closures, and zero-round days of unknown status
-are drawn off that scale. A cross marks a day above 120 percent.
+Applicability: Dobson operating days. This draws one cell per day. It
+does not draw the month-by-weekday summary in the
+operational-opportunities vignette. That summary is a separate chart of
+pooled cells.
 
 ## Usage
 
@@ -32,3 +31,12 @@ plot_utilization_heatmap(data, calendar = NULL, layout = c("month", "weekday"))
 ## Value
 
 A ggplot object.
+
+## Details
+
+Each panel is a year. Fill is ColorBrewer's colorblind-safe PRGn
+palette, reversed so green is below the median played day and purple is
+above it, including days above 100 percent. The light color is that
+median. Each hue is spaced in equal steps of utilization. Missing dates,
+confirmed closures, and zero-round days of unknown status are drawn off
+that scale. A cross marks a day above 120 percent.

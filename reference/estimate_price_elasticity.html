@@ -24,14 +24,22 @@ under this specification."></head><body>
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-vignettes" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Vignettes</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes"><li><a class="dropdown-item" href="../articles/dobson-ranch.html">1. Capacity and utilization</a></li>
-    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">2. Heatmap: Month and Days</a></li>
-    <li><a class="dropdown-item" href="../articles/demand-forecast.html">3. Forecasting observed demand</a></li>
-    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">4. Revenue and golfers</a></li>
-    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">5. Yield per round</a></li>
-    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">6. Correlation: Daily Rounds Played vs Daily Revenues</a></li>
-    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">7. Weather and playable capacity</a></li>
-    <li><a class="dropdown-item" href="../articles/rate-fences.html">8. Rate fences</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes"><li><a class="dropdown-item" href="../articles/index.html">Articles</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#supply-and-capacity">Supply and Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/dobson-ranch.html">1.1 Course Capacity and Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/operational-opportunities.html">1.2 Month and Weekday Utilization</a></li>
+    <li><a class="dropdown-item" href="../articles/weather-and-elasticity.html">1.3 Weather and Playable Capacity</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#demand-and-forecasting">Demand and Forecasting</a></li>
+    <li><a class="dropdown-item" href="../articles/golfers.html">2.1 Understanding Golfer Activity</a></li>
+    <li><a class="dropdown-item" href="../articles/demand-forecast.html">2.2 Forecasting Observed Rounds</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#revenue-and-pricing">Revenue and Pricing</a></li>
+    <li><a class="dropdown-item" href="../articles/revenue-and-golfers.html">3.1 Understanding Golf Course Revenue</a></li>
+    <li><a class="dropdown-item" href="../articles/dollars-per-golfer.html">3.2 Yield per Round</a></li>
+    <li><a class="dropdown-item" href="../articles/correlations-and-relationships.html">3.3 Revenue and Participation Relationships</a></li>
+    <li><a class="dropdown-item" href="../articles/rate-fences.html">3.4 Rate Fences</a></li>
+    <li><a class="dropdown-item" href="../articles/index.html#scenarios-and-simulations">Scenarios and Simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/inventory-valuation.html">4.1 Inventory Valuation and Business Opportunities</a></li>
+    <li><a class="dropdown-item" href="../articles/synthetic-price-elasticity.html">4.2 Synthetic Price Elasticity</a></li>
   </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -126,6 +134,9 @@ degrees Fahrenheit and precipitation is inches. This function adds a
 control or a group only when you name the column. It does not convert
 units. A numeric control enters as a straight line. A column named in
 <code>group</code> enters as a set of fixed effects.</p>
+<p>Applicability: general, on a table you supply, or on a sample from
+<code><a href="simulate_elasticity_sample.html">simulate_elasticity_sample()</a></code>. This function does not read Dobson Ranch.
+A coefficient here is not a Dobson posted-price elasticity.</p>
 <p>The logarithm is defined for positive numbers. Rows with a missing, zero,
 or negative rounds or price value are excluded, as are rows with a missing
 control or group value. <code>n_excluded</code> counts each excluded row once.

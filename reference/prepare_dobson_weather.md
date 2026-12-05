@@ -1,4 +1,4 @@
-# Historical weather for the Dobson Ranch operating window
+# Historical weather for the Dobson Ranch operating window (Dobson)
 
 Reads the bundled NOAA GHCND extract. Temperature and wind are Phoenix
 Sky Harbor (`USW00023183`), about 13.91 km from the course centroid.

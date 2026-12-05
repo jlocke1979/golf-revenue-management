@@ -1,4 +1,4 @@
-# Dobson Ranch daily rounds as a demand series
+# Dobson Ranch daily rounds as a demand series (Dobson)
 
 Uses
 [`dobson_operating_daily()`](https://jlocke1979.github.io/golf-revenue-management/reference/dobson_operating_daily.md).
@@ -24,3 +24,8 @@ dobson_rounds_demand(rounds = NULL)
 ## Value
 
 A `golfops_demand` table.
+
+## Details
+
+Applicability: Dobson Ranch. The outcome column is recorded rounds. The
+name says demand. The series does not add rounds that were not played.

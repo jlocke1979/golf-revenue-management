@@ -1,4 +1,4 @@
-# Dobson operating rows in the course-period shape
+# Dobson operating rows in the course-period shape (Dobson)
 
 Currency is USD because the city extract is in dollars. Tax treatment,
 refund treatment, 9-hole versus 18-hole counts, and membership versus

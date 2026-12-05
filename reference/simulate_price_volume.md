@@ -50,6 +50,11 @@ A `golfops_scenario` list with `totals`, `daily`, and `assumptions`.
 
 ## Details
 
+Applicability: daily `golfops_rounds` rows, including a filtered Dobson
+operating sample. The price is realized yield, not a posted rate. For a
+value of unused daylight rounds, use
+[`value_inventory()`](https://jlocke1979.github.io/golf-revenue-management/reference/value_inventory.md).
+
 Ancillary revenue is total revenue minus green fees. `hold_constant`
 leaves that remainder at its observed dollar amount. `scale_with_rounds`
 multiplies it by the same ratio applied to rounds after any daylight
