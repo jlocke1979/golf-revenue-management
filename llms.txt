@@ -22,6 +22,10 @@ and not recommended tee-time prices. Forecasts predict observed rounds.
 They do not estimate latent demand on days at or above the daylight
 capacity.
 
+A course conversation about this research starts at [Golf Data
+Unlocked](https://golfdataunlocked.com/). This package and its vignettes
+remain the technical record of the City of Mesa public extract.
+
 ## Why this dataset
 
 Tee-sheet files from course operators were not available for this
